@@ -33,14 +33,23 @@ If a Notion page and a file in this repository disagree, the file wins and the N
 
 ## At the end of a session
 
-Log in the Decisions database, one row each, with Logged from set to "Claude Code: <topic>":
+Log in the Decisions database, one row each, with Logged from set to "Claude Code: <topic>". The test: would a new session, starting cold from the hub, produce wrong output without this row?
 
-- Any change to a value in `figures.json` (Type: Fact change).
-- Any choice about design, copy or structure that a later session needs to know (Type: Decision).
-- Anything that waits on Aaryaa, Nick or Nef (Type: Open question, Status: Pending).
-- A page or asset produced, with its link (Type: Artifact).
+Log:
+
+- A value in `figures.json` changed (Type: Fact change).
+- A rule changed: brand, writing, process or tooling (Type: Decision).
+- A fixed line changed: master line, subline, pricing language, boilerplate, disclosure (Type: Decision).
+- The structure of the site changed: pages, nav, sections (Type: Decision).
+- A change made here that still has to reach the deck or the one-pager (the row above, with Reason naming where).
+- A new page, asset or tool produced, with its link (Type: Artifact).
+- Something that blocks the work and waits on Aaryaa, Nick or Nef (Type: Open question, Status: Pending).
+
+Do not log: alternatives rejected when nothing changed, a pixel value in `tokens.css`, a placeholder image swapped, a paragraph added to a page, a bug fix, or a wording change with no change in meaning. Those live in the files and the commit history.
 
 Never edit a row into a different decision. Add a new row and set the old one to Superseded. If a change makes the Brand page wrong, correct the Brand page.
+
+The full rules are in `skills/residency-foundation/SKILL.md`, which is the same skill uploaded to Claude and saved as a Notion skill page.
 
 ## Writing rules
 
