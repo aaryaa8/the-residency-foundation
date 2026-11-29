@@ -30,7 +30,7 @@ export const org = {
   name: 'The Residency Foundation',
   parent: 'The Residency',
   parentUrl: 'https://www.livetheresidency.com',
-  donateUrl: 'https://hcb.hackclub.com/donations/start/the-residency',
+  donateUrl: 'https://hcb.hackclub.com/donations/start/the-residency-foundation',
   emails: ['nef@livetheresidency.com', 'aaryaa@livetheresidency.com'],
   majorGiftsEmail: 'nef@livetheresidency.com',
   draftLabel: 'draft for internal review',
