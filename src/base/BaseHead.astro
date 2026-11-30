@@ -10,6 +10,11 @@ import { org } from '../content/site';
 interface Props { title?: string; description?: string }
 const { title, description = org.description } = Astro.props;
 const fullTitle = title ? `${title} | ${org.name}` : org.name;
+// Addresses in sharing tags must be complete, so they are built from the site's own address.
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareImage = new URL(asset('img/og.png'), Astro.site).href;
+// The 2 weights of Saigon are fetched early, so the text settles before it is read.
+const saigon = ['dOORce9xYsgMYUcFdcKgY4lY7g', 'rxGMxYEM0uy1kG731DyjOEefxoo'].map((id) => `https://framerusercontent.com/assets/${id}.woff2`);
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,4 +23,16 @@ const fullTitle = title ? `${title} | ${org.name}` : org.name;
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="icon" type="image/png" href={asset('favicon.png')} />
+<link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
 <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
+{saigon.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+{/* How a shared link looks in messages and on social sites. */}
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={org.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={pageUrl} />
+<meta property="og:image" content={shareImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />

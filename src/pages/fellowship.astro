@@ -49,7 +49,7 @@ const auto: Record<string, string> = { name: 'name', email: 'email', country: 'c
 
   <Section title={form.title} id="interest" rule>
     <p class="lead" data-rise>{tidy(form.intro)}</p>
-    <form class="form full flush" data-form="interest" data-thanks={form.thanks} data-endpoint={forms.endpoint} data-sending={forms.sending}>
+    <form class="form full flush" data-form="interest" data-thanks={form.thanks} data-endpoint={forms.endpoint} data-sending={forms.sending} data-err-text={ui.errors.text} data-err-email={ui.errors.email} data-err-select={ui.errors.select} data-err-check={ui.errors.check}>
       <p class="small form__note">{ui.requiredNote} {forms.privacyNote} <a class="link link--set" href={link(forms.privacyLink.slug)}>{forms.privacyLink.label}</a>.</p>
       <div class="hp" aria-hidden="true"><input type="text" name="confirm_field" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
       {fields.map((f) => {

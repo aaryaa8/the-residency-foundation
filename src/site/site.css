@@ -57,9 +57,8 @@
   --t-statement-l: clamp(1.9375rem, 1.1rem + 2.7vw, 3.5rem);
   --t-statement: clamp(1.5625rem, 1rem + 1.4vw, 2.25rem);
   --t-row: clamp(1.5rem, 1rem + 0.85vw, 1.75rem);             /* row titles and questions */
-  --t-figure: clamp(5rem, 0.25rem + 9.6vw, 9.5rem);          /* sized so the widest figure fits 1 of 3 columns */
   --t-amount: clamp(2.75rem, 1.5rem + 3.6vw, 4.75rem);
-  --t-lead: 1.375rem;
+  --t-lead: 1.25rem;           /* the same size as body text */
   --t-ui: 1.125rem;
   --t-small: 1rem;
   --t-cta: 0.75rem;
@@ -67,7 +66,7 @@
   --tr-display: -0.04em;
   --tr-serif: -0.025em;
   --tr-num: -0.05em;
-  --measure: 62ch;
+  --measure: 46ch;             /* about 66 characters a line: Saigon's letters are narrower than its 0 */
 
   /* grids */
   --g6: repeat(6, minmax(0, 1fr));
@@ -83,7 +82,7 @@
   :root { --pad: var(--s16); }
 }
 @media (max-width: 809.98px) {
-  :root { --pad: var(--s12); --nav-h: 64px; --gap-l: var(--s96); --gap-m: var(--s72); --gap-s: var(--s56); --row-m: var(--s24); --row-l: var(--s32); --t-lead: 1.25rem; }
+  :root { --pad: var(--s12); --nav-h: 64px; --gap-l: var(--s96); --gap-m: var(--s72); --gap-s: var(--s56); --row-m: var(--s24); --row-l: var(--s32); --t-lead: 1.1875rem; }
 }
 
 [data-tone='dark'] {
@@ -165,6 +164,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .link { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; }
 .link:hover, .link:focus-visible { background-size: 100% 1px; }
 .link--set { background-size: 100% 1px; background-image: linear-gradient(var(--accent), var(--accent)); }
+.link--set:hover, .link--set:focus-visible { color: var(--accent-small); }
 .link:active { color: var(--accent-small); }
 
 /* ------------------------------------------------------- calls to action */
@@ -185,7 +185,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .btn svg { flex: none; color: var(--btn-icon); }
 .btn:hover, .btn:focus-visible { background: var(--btn-hover); }
 .btn:hover svg, .btn:focus-visible svg { transform: translateX(2px); color: var(--btn-fg); }
-.btn:active { background: var(--accent); }
+.btn:active { background: var(--accent-small); }
 .btn:active svg { transform: translateX(4px); }
 
 /* DONATE (2 columns) with an optional second, quieter action beside it (1 column) */
@@ -213,7 +213,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .nav.is-dark { color: var(--ivory); }
 .nav.is-dark.is-scrolled .nav__bar { box-shadow: inset 0 0 0 1px var(--ivory-15); background: rgba(12, 14, 17, 0.72); }
 
-.nav__logo { grid-column: 1 / 3; justify-self: start; position: relative; display: block; margin-left: var(--pad); height: 48px; aspect-ratio: 1866 / 671; }
+.nav__logo { grid-column: 1 / 3; justify-self: start; position: relative; display: block; margin-left: var(--pad); height: var(--s56); aspect-ratio: 1866 / 671; }
 .nav__logo img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .nav__logo .on-dark { opacity: 0; }
 .nav.is-dark .nav__logo .on-dark { opacity: 1; }
@@ -229,8 +229,8 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 
 @media (max-width: 809.98px) {
   .nav__bar { display: flex; gap: var(--s4); }
-  .nav__logo { height: 44px; width: 111px; aspect-ratio: auto; margin-right: auto; }
-  .nav__logo img { inset: 2px 0 auto 0; height: 40px; }
+  .nav__logo { height: 48px; width: 133px; aspect-ratio: auto; margin-right: auto; }
+  .nav__logo img { inset: 0; height: 48px; }
   /* shown as: logo, DONATE, menu button. In the source the button comes before its links. */
   .nav__cta { order: 1; margin: 0 var(--s4) 0 0; }
   .nav__menu { order: 2; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
@@ -300,7 +300,8 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
   .hero__h { padding-block: var(--s32) var(--s40); }
   .hero__rest { max-width: none; }
   .hero__jump { width: auto; grid-template-columns: 1fr; }
-  .hero__plate, .hero--wide .hero__plate { width: 100%; margin-top: var(--s56); }
+  /* on wide phones and small tablets the frame stays the size of a phone screen */
+  .hero__plate, .hero--wide .hero__plate { width: 100%; max-width: 420px; margin-top: var(--s56); margin-left: auto; }
 }
 
 /* --------------------------------------------------------------- plates */
@@ -378,9 +379,6 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 
 /* the problem: prose */
 .prose { display: grid; gap: var(--s24); }
-/* each claim is followed by 1 sourced figure, set a little quieter than the claim */
-.claim { display: grid; gap: var(--s8); }
-.claim__stat { color: var(--fg-soft); }
 
 /* the tracks: 4 categories in a 2 by 2 grid divided by hairlines. Each category name is
    gold, with its tracks listed under it. The 2 cells of a row share their rows. The closing
@@ -427,7 +425,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 @media (max-width: 809.98px) {
   .prog > .leadin { margin-top: var(--s24); }
   .prog > .prog__close { max-width: none; margin-top: var(--s56); }
-  .prog > .plate { width: 100%; margin-top: var(--s56); }
+  .prog > .plate { width: 100%; max-width: 420px; margin-top: var(--s56); margin-left: auto; }
 }
 
 /* definition rows: term in the light serif, description in body text, hairline between */
@@ -449,7 +447,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .figs { display: flex; flex-wrap: wrap; row-gap: var(--s32); }
 /* a third of the row each; a figure too wide for its column (very large text) moves to its own line */
 .fig { flex: 1 0 calc(100% / 3); min-width: min-content; padding-inline: var(--pad); }
-.fig__n { display: block; font-family: var(--serif); font-weight: 300; font-size: var(--t-figure); line-height: 0.92; letter-spacing: var(--tr-num); color: var(--accent); font-variant-numeric: lining-nums; white-space: nowrap; }
+.fig__n { display: block; font-family: var(--serif); font-weight: 300; font-size: var(--t-amount); line-height: 0.92; letter-spacing: var(--tr-num); color: var(--fg); font-variant-numeric: lining-nums; white-space: nowrap; }
 .fig__l { display: block; margin-top: var(--s16); }
 @media (max-width: 809.98px) {
   .fig { flex-basis: 100%; }
@@ -460,7 +458,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .lines { display: grid; gap: var(--s8); }
 
 /* questions (and the board row on the about page, which behaves the same way) */
-.fold > summary { display: grid; grid-template-columns: var(--g4); align-items: baseline; padding-block: var(--row-s); cursor: pointer; list-style: none; }
+.fold > summary { display: grid; grid-template-columns: var(--g4); align-items: center; padding-block: var(--row-s); cursor: pointer; list-style: none; }
 .fold > summary::-webkit-details-marker { display: none; }
 .fold__q { grid-column: 1 / 4; padding-inline: var(--pad); font-family: var(--serif); font-weight: 300; font-size: var(--t-row); line-height: 1.15; letter-spacing: var(--tr-serif); text-wrap: balance; }
 .fold__x { grid-column: 4; justify-self: end; align-self: center; position: relative; width: 44px; height: 44px; margin-right: calc(var(--pad) - var(--s16)); color: var(--accent); }
@@ -546,6 +544,12 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form__error { grid-column: 1 / -1; margin: 0; padding: var(--s16) var(--pad); border: var(--hairline) solid currentColor; }
 .form__error[hidden] { display: none; }
+/* a field that still needs an answer: a heavier edge and a message above it */
+.input[aria-invalid='true'], .check input[aria-invalid='true'] { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+.foot__field:has([aria-invalid='true']) { border-bottom-color: var(--fg); box-shadow: 0 1px 0 0 var(--fg); }
+.field__error { margin: 0; font-size: var(--t-small); line-height: var(--lh-small); color: var(--fg); }
+.foot .field__error { margin-block: var(--s8); }
+.field__error::before { content: ''; display: inline-block; width: var(--s8); height: var(--s8); margin-right: var(--s8); background: var(--accent); }
 .foot .form__error { margin-top: var(--s16); padding: var(--s12); }
 [type="submit"][aria-disabled="true"] { opacity: 0.6; pointer-events: none; }
 .field { grid-column: span 2; display: grid; gap: var(--s8); padding-inline: var(--pad); min-width: 0; border: 0; margin: 0; }
@@ -605,6 +609,8 @@ select.input { padding-right: var(--s40); background-image: url("data:image/svg+
 .foot__thanks { font-size: var(--body); }
 .foot__mid { padding-block: var(--s40) var(--s72); align-items: baseline; }
 .foot__text { grid-column: 1 / 3; padding-inline: var(--pad); display: grid; gap: var(--s16); max-width: none; }
+/* small text on near-black is set in full ivory: the regular serif reads thin at this size */
+.foot .small { color: var(--fg); }
 .foot__contact { grid-column: 3 / 5; padding-inline: var(--pad); }
 .foot__links { grid-column: 5 / 7; padding-inline: var(--pad); }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: none; }

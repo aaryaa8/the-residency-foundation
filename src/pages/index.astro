@@ -30,10 +30,7 @@ const last = (i: number, list: unknown[]) => i === list.length - 1;
   <Section title={home.problem.title} id="problem" rule flush>
     <div class="prose lead" data-rise>
       {home.problem.items.map((item) => (
-        <div class="claim">
-          <p>{tidy(item.text)}</p>
-          <p class="claim__stat">{item.stat.before}<a class="link link--set" href={item.stat.href} target="_blank" rel="noopener">{item.stat.source}<span class="visually-hidden"> ({ui.newTab})</span></a>{item.stat.after}</p>
-        </div>
+        <p>{tidy(item.text)}</p>
       ))}
     </div>
   </Section>
@@ -85,7 +82,7 @@ const last = (i: number, list: unknown[]) => i === list.length - 1;
     <ul class="figs sec__wide" slot="wide" role="list">
       {lineage.map((k, i) => (
         <li class="fig" data-rise style={`--d:${i * 60}ms`}>
-          <span class="fig__n"><span class="visually-hidden">{fig(k)}</span><span aria-hidden="true" data-count={fig(k)}>{fig(k)}</span></span>
+          <span class="fig__n">{fig(k)}</span>
           <span class="fig__l key">{captions[k].label}</span>
         </li>
       ))}

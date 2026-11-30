@@ -14,6 +14,7 @@ interface Props {
   plate?: { name: string; ratio?: string; stacked?: string; pos?: string; fill?: boolean };
 }
 const { heading, home = false, wide = false, arc = false, plate } = Astro.props;
+const hasBody = Astro.slots.has('default');
 ---
 <section class:list={['hero', home && 'hero--home', wide && 'hero--wide']}>
   <div class="wrap">
@@ -21,8 +22,8 @@ const { heading, home = false, wide = false, arc = false, plate } = Astro.props;
     <span class="rule rule--strong"></span>
     <div class="hero__grid">
       <div class="hero__h"><Title text={heading} size={wide ? 'm' : ''} /></div>
-      <span class="rule hero__rule" style="--i:3"></span>
-      <div class="hero__rest"><slot /></div>
+      {hasBody && <span class="rule hero__rule" style="--i:3"></span>}
+      {hasBody && <div class="hero__rest"><slot /></div>}
       {plate && <Plate class="hero__plate" door="load" {...plate} />}
     </div>
   </div>

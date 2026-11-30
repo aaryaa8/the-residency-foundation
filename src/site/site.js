@@ -1,5 +1,4 @@
-// Small behaviours: the nav, the scroll animations, the count-up of the 3
-// figures (only with motion "a+b"), and the 2 forms. No libraries.
+// Small behaviours: the nav, the scroll animations and the 2 forms. No libraries.
 
 const root = document.documentElement;
 window.__site = true;
@@ -45,28 +44,6 @@ if (nav) {
     document.addEventListener('click', (e) => { if (isOpen() && !inside(e.target)) set(false); });
   }
 }
-
-/* ---- count-up for the large figures ---- */
-const countUp = (el) => {
-  const final = el.dataset.count || el.textContent;
-  const m = final.match(/^(\D*)([\d,]+)(.*)$/);
-  if (!m) return;
-  const [, pre, digits, post] = m;
-  const target = parseInt(digits.replace(/,/g, ''), 10);
-  const grouped = digits.includes(',');
-  const dur = 900;
-  let start;
-  const step = (t) => {
-    if (start === undefined) start = t;
-    const p = Math.min((t - start) / dur, 1);
-    const eased = 1 - Math.pow(1 - p, 3);
-    const v = Math.round(target * eased);
-    el.textContent = pre + (grouped ? v.toLocaleString('en-US') : String(v)) + post;
-    if (p < 1) requestAnimationFrame(step); else el.textContent = final;
-  };
-  el.textContent = pre + '0' + post;
-  requestAnimationFrame(step);
-};
 
 /* ---- scroll animations ----
    Anything that starts below the fold is armed here (hidden, shut or undrawn)
@@ -122,8 +99,6 @@ if (root.classList.contains('motion') && 'IntersectionObserver' in window) {
     watch('.rule[data-draw], .ruled', (el) => el.classList.add('undrawn'), (el) => el.classList.remove('undrawn'), edge);
     watch('.plate[data-door="scroll"]', (el) => el.classList.add('untraced'), (el) => el.classList.remove('untraced'), { threshold: 0.15 }, 0.6);
     watch('.arc[data-sweep]', (el) => el.classList.add('unswept'), (el) => el.classList.remove('unswept'), { threshold: 0.2 }, 0.6, (el) => el.closest('section'));
-    // b: the 3 figures count up once
-    watch('[data-count]', () => {}, countUp, { rootMargin: '0px 0px -10% 0px', threshold: 0.01 });
   }
 }
 
@@ -167,15 +142,69 @@ const send = async (endpoint, body) => {
     return reply && reply.ok === true;
   } catch { return false; }
 };
+// Each form checks its own fields, so every missing answer gets a message beside it and all
+// of them show at once. Without scripts the browser's own checks still run.
+const problemWith = (form, el) => {
+  const say = form.dataset;
+  if (el.type === 'checkbox') return el.required && !el.checked ? say.errCheck : '';
+  const value = el.value.trim();
+  if (el.required && !value) return el.tagName === 'SELECT' ? say.errSelect : el.type === 'email' ? say.errEmail : say.errText;
+  if (el.type === 'email' && value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) return say.errEmail;
+  return '';
+};
+const describe = (el, id, on) => {
+  const ids = (el.getAttribute('aria-describedby') || '').split(' ').filter((x) => x && x !== id);
+  if (on) ids.push(id);
+  if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+};
+const flag = (form, el, text) => {
+  const id = `${form.dataset.form}-${el.name}-error`;
+  let note = document.getElementById(id);
+  if (!text) {
+    if (note) note.remove();
+    el.removeAttribute('aria-invalid');
+    describe(el, id, false);
+    return;
+  }
+  if (!note) {
+    note = document.createElement('p');
+    note.id = id;
+    note.className = 'field__error';
+    // above the control, so the 2 fields of a row stay level whichever of them has a message
+    (el.type === 'checkbox' ? el.closest('.check') : el.closest('.foot__field') || el).before(note);
+  }
+  note.textContent = text;
+  el.setAttribute('aria-invalid', 'true');
+  describe(el, id, true);
+};
+const checked = (form) => {
+  const fields = [...form.querySelectorAll('input[name], select[name], textarea[name]')].filter((el) => !el.closest('.hp'));
+  let first = null;
+  fields.forEach((el) => {
+    const text = problemWith(form, el);
+    flag(form, el, text);
+    if (text && !first) first = el;
+  });
+  if (first) {
+    first.scrollIntoView({ block: 'center' });
+    first.focus({ preventScroll: true });
+  }
+  return !first;
+};
 document.querySelectorAll('form[data-form]').forEach((form) => {
+  form.noValidate = true;
+  // a message leaves as soon as its field is answered
+  const recheck = (e) => { if (e.target.getAttribute && e.target.getAttribute('aria-invalid')) flag(form, e.target, problemWith(form, e.target)); };
+  form.addEventListener('input', recheck);
+  form.addEventListener('change', recheck);
   const button = form.querySelector('[type="submit"]');
   const label = button && button.querySelector('span') ? button.querySelector('span') : button;
   const idle = label ? label.textContent : '';
   const alertBox = form.querySelector('[data-form-error]');
-  // the submit event only fires once the browser's own validation has passed
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (form.dataset.busy) return;
+    if (!checked(form)) return;
     form.dataset.busy = '1';
     if (alertBox) alertBox.hidden = true;
     if (button) button.setAttribute('aria-disabled', 'true');

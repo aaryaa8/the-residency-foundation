@@ -12,12 +12,12 @@ const u = footer.updates;
   <div class="foot__in">
     <div class="foot__top g6">
       <a class="foot__logo" href={link()} aria-label={ui.home}>
-        <img src={asset('img/logo/foundation-white.png')} alt="" width="1866" height="671" loading="lazy" />
+        <img src={asset('img/logo/foundation-white-600.webp')} alt="" width="1866" height="671" loading="lazy" />
       </a>
       <div class="foot__updates">
         <h2 class="key" id="updates-title">{u.label}</h2>
         <p class="small">{u.text}</p>
-        <form data-form="updates" data-thanks={ui.updatesThanks} data-endpoint={forms.endpoint} data-sending={forms.sending} aria-labelledby="updates-title">
+        <form data-form="updates" data-thanks={ui.updatesThanks} data-endpoint={forms.endpoint} data-sending={forms.sending} data-err-text={ui.errors.text} data-err-email={ui.errors.email} data-err-select={ui.errors.select} data-err-check={ui.errors.check} aria-labelledby="updates-title">
           <div class="hp" aria-hidden="true"><input type="text" name="confirm_field" tabindex="-1" autocomplete="off" aria-hidden="true" /></div>
           <p class="small">{ui.requiredNote}</p>
           <label class="foot__label" for="updates-email">{u.placeholder} <Req /></label>
