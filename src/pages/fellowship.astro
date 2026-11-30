@@ -46,14 +46,14 @@ const auto: Record<string, string> = { name: 'name', email: 'email', country: 'c
             <a class="btn btn--track" href={giveTo(t.name)} target="_blank" rel="noopener"><span>{tracks.labels.give} {t.name}<span class="visually-hidden"> ({ui.newTab})</span></span><Icon name="play" size={22} /></a>
             <details class="fold ruled">
               <summary>
-                <h4 class="fold__q">{tracks.labels.why}</h4>
+                <h4 class="fold__q">{tracks.labels.why}<span class="visually-hidden">: {t.name}</span></h4>
                 <span class="fold__x" aria-hidden="true"></span>
               </summary>
               <div class="fold__a">
                 <p>{tidy(t.why)}</p>
-                <p>{t.buildIntro}</p>
-                <ul class="tk__builds" role="list">{t.builds.map((b) => <li>{b}</li>)}</ul>
-                <div class="tk__look"><h4 class="tk__label">{tracks.labels.lookFor}</h4><p>{tidy(t.lookFor)}</p></div>
+                <p>{tidy(t.buildIntro)}</p>
+                <ul class="tk__builds" role="list">{t.builds.map((b) => <li>{tidy(b)}</li>)}</ul>
+                <div class="tk__look"><h4 class="key">{tracks.labels.lookFor}</h4><p>{tidy(t.lookFor)}</p></div>
               </div>
             </details>
           </div>
