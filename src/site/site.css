@@ -431,7 +431,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 /* definition rows: term in the light serif, description in body text, hairline between */
 .dl__row { display: grid; grid-template-columns: var(--g3); align-items: baseline; padding-block: var(--row-m); }
 .dl dt { grid-column: 1; padding-inline: var(--pad); }
-.dl dd { grid-column: 2 / 4; padding-inline: var(--pad); }
+.dl dd { grid-column: 2 / 4; padding-inline: var(--pad); max-width: calc(var(--measure) + var(--pad) * 2); }
 .dl--4 .dl__row { grid-template-columns: var(--g4); }
 @media (max-width: 1199.98px) {
   .dl__row, .dl--4 .dl__row { grid-template-columns: var(--g6); }
