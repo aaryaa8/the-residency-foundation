@@ -380,30 +380,72 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 /* the problem: prose */
 .prose { display: grid; gap: var(--s24); }
 
-/* the tracks: 4 categories in a 2 by 2 grid divided by hairlines. Each category name is
-   gold, with its tracks listed under it. The 2 cells of a row share their rows. The closing
-   line sits in a frame on the content columns, on the same text edge as the intro. */
-.tq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tq::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--rule); }
-.tq__cell { display: grid; grid-template-columns: var(--g3); grid-row: span 2; grid-template-rows: subgrid; align-items: start; row-gap: var(--s32); padding-block: var(--row-l) var(--s56); }
-.tq__cell > .sec__title { grid-column: 1 / -1; color: var(--accent); }
-.tq__list { grid-column: 1 / -1; display: grid; gap: var(--s12); padding-inline: var(--pad); }
+/* the tracks: 5 causes, each with its own colour in --tk. The colour sets the track's name,
+   the bar above its statue and its give button; everything else stays ink on white.
+   Home: 1 ruled row a track. Fellowship: 1 card a track, which opens. Donate: a compact list. */
+.tk__name { color: var(--tk, var(--fg)); }
+.tk__name a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 var(--hairline) no-repeat; }
+.tk__name a:hover, .tk__name a:focus-visible { background-size: 100% var(--hairline); }
+.btn--track { background: var(--tk); color: var(--white); }
+.btn--track svg { color: var(--white); }
+.btn--track:hover, .btn--track:focus-visible, .btn--track:active { background: var(--ink); }
+.btn--track:active svg { color: var(--white); }
+
+.tkrow { display: grid; grid-template-columns: var(--g6); align-items: baseline; padding-block: var(--row-l); }
+.tkrow > .sec__title { grid-column: 1 / 4; }
+.tkrow > p { grid-column: 4 / 7; padding-inline: var(--pad); }
+
+.tkcard { display: grid; grid-template-columns: var(--g6); align-items: start; padding-block: var(--row-l); }
+/* the statue's frame sits on the column lines, under a bar of the track's colour */
+.tkcard__fig { grid-column: 1 / 3; border: var(--hairline) solid var(--frame); border-top: var(--s8) solid var(--tk); background: var(--white); }
+.tkcard__fig img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.tkcard__body { grid-column: 3 / 7; display: grid; grid-template-columns: var(--g4); row-gap: var(--s24); min-width: 0; }
+.tkcard__body > * { grid-column: 1 / -1; min-width: 0; }
+.tkcard__body > .sec__title, .tkcard__body > .statement { padding-inline: var(--pad); }
+.tkcard__body > .btn { grid-column: 1 / 3; }
+.tkcard__body > .fold { margin-top: var(--s8); }
+.tk__builds { display: grid; gap: var(--s8); }
+.tk__builds > li { position: relative; padding-left: var(--s24); }
+.tk__builds > li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: var(--s8); height: var(--s8); background: var(--tk); }
+.tk__look { display: grid; gap: var(--s8); margin-top: var(--s8); }
+.tk__label { font-family: var(--serif); font-weight: 300; font-size: var(--t-row); line-height: 1.15; letter-spacing: var(--tr-serif); margin: 0; }
+.tkcard .fold__a { padding-bottom: 0; }
+.tk__after { display: grid; grid-template-columns: var(--g6); row-gap: var(--s16); margin-top: var(--s56); }
+.tk__after > p { grid-column: 3 / 7; padding-inline: var(--pad); }
+
+.tkgive { margin-top: var(--s40); }
+.tkgive > li { display: grid; grid-template-columns: var(--g4); align-items: center; padding-block: var(--row-s); }
+.tkgive .key { grid-column: 1 / 3; padding-inline: var(--pad); }
+.tkgive .btn { grid-column: 3 / 5; }
+
 .callout { display: grid; grid-template-columns: var(--g6); margin-top: var(--s72); }
 /* the words keep the column's text edge inside the frame */
 .callout > p { grid-column: 3 / 7; padding: var(--s40) calc(var(--pad) - var(--hairline)); border: var(--hairline) solid var(--frame); background: var(--white); }
 @media (max-width: 1199.98px) {
-  .tq__cell { display: block; }
-  .tq__cell > .sec__title { margin-bottom: var(--s32); }
   .callout { display: block; }
+  .tkrow { display: block; }
+  .tkrow > .sec__title { margin-bottom: var(--s16); }
+  .tkrow > p { max-width: var(--measure); }
+  .tkcard__fig { grid-column: 1 / 3; }
+  .tkcard__body { grid-template-columns: var(--g4); }
+  .tkcard__body > .btn { grid-column: 1 / 4; }
+  .tk__after > p { grid-column: 1 / 6; }
+  .tkgive > li { grid-template-columns: var(--g6); }
+  .tkgive .key { grid-column: 1 / 4; }
+  .tkgive .btn { grid-column: 4 / 7; }
 }
 @media (max-width: 809.98px) {
-  .tq { grid-template-columns: 1fr; }
-  .tq::before { display: none; }
-  .tq__cell { padding-bottom: var(--row-l); }
-  .tq__cell > .sec__title { margin-bottom: var(--s24); }
-  .tq__cell:not(:last-child)::after { display: none; }
   .callout { margin-top: var(--s40); }
   .callout > p { padding-block: var(--s24); }
+  .tkcard { display: block; }
+  .tkcard__fig { max-width: 420px; margin: 0 0 var(--s24); }
+  .tkcard__body { display: block; }
+  .tkcard__body > * + * { margin-top: var(--s16); }
+  .tkcard__body > .btn { margin-top: var(--s24); }
+  .tk__after { display: block; margin-top: var(--s40); }
+  .tk__after > p + p { margin-top: var(--s16); }
+  .tkgive > li { display: block; }
+  .tkgive .btn { margin-top: var(--s16); }
 }
 
 /* the program: head, lead-in and definition rows on the left; the statue's frame runs

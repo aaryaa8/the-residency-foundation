@@ -37,16 +37,14 @@ const last = (i: number, list: unknown[]) => i === list.length - 1;
 
   <Section title={home.tracks.title} id="tracks">
     <div class="prose lead" data-rise>{home.tracks.intro.map((t) => <p>{tidy(t)}</p>)}</div>
-    <div class="tq sec__wide" slot="wide">
-      {home.tracks.groups.map((g, i, all) => (
-        <div class:list={['tq__cell ruled', i >= all.length - 2 && 'ruled--end']}>
-          <h3 class="sec__title sec__title--s" data-rise style={`--d:${(i % 2) * 120}ms`}>{g.name}</h3>
-          <ul class="tq__list" role="list">
-            {g.tracks.map((n, k) => <li class="key" data-rise style={`--d:${(i % 2) * 120 + 60 + k * 60}ms`}>{n}</li>)}
-          </ul>
-        </div>
+    <ul class="sec__wide" slot="wide" role="list">
+      {home.tracks.list.map((t, i, all) => (
+        <li class:list={['tkrow ruled', last(i, all) && 'ruled--end']} style={`--tk:var(${t.colour})`} data-rise>
+          <h3 class="sec__title sec__title--s tk__name"><a href={`${link('fellowship')}#track-${t.key}`}>{t.name}</a></h3>
+          <p class="lead">{tidy(t.question)}</p>
+        </li>
       ))}
-    </div>
+    </ul>
     <div class="callout" slot="wide" data-rise>
       <p class="statement">{tidy(home.tracks.close)}</p>
     </div>
