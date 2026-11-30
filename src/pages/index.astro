@@ -17,7 +17,7 @@ const last = (i: number, list: unknown[]) => i === list.length - 1;
 ---
 <Layout motion="a+b">
   <Hero heading={home.hero.heading} home arc plate={{ name: 'sf2', fill: true, stacked: '5 / 4' }}>
-    <p class="hero__sub statement">{home.hero.subline}</p>
+    <p class="hero__sub statement">{tidy(home.hero.subline)}</p>
     <div class="hero__body text">{home.hero.body.map((t) => <p>{tidy(t)}</p>)}</div>
     <div class="actions">
       <Donate label={home.hero.primary.label} href={home.hero.primary.href} />

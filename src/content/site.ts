@@ -137,8 +137,11 @@ export const nav = {
 
 export const lines = {
   master: 'We enable human potential.',
-  subline:
-    "Opening the Residency's door to people with limited means and the will to build.",
+  // The subline, chosen by Aaryaa on 30 November 2026. It replaces "Opening the Residency's door to
+  // people with limited means and the will to build." The home page and the donate page each have a version.
+  subline: `The Residency Foundation runs a ${fig('programWeeks')}-week fellowship that gives builders the programming, community and connections to solve problems facing their communities.`,
+  sublineDonate:
+    'A gift to The Residency Foundation gives builders the programming, community and connections to solve problems facing their communities.',
   missionFirstSentence:
     'The Residency Foundation enables human potential by educating people with limited financial means to address problems facing their communities.',
   ownSelection:
@@ -185,10 +188,9 @@ export const home = {
   hero: {
     heading: lines.master,
     subline: lines.subline,
-    body: [
-      'The Residency Foundation gives people with limited financial means the entrepreneurial programming and resources to build solutions to problems facing their communities.',
-      'Selection of fellows and the programming are both run by the Foundation itself.',
-    ],
+    // The subline now says what the Foundation offers, so the boilerplate sentence that used to
+    // open this block is no longer repeated here (30 November 2026). It remains on the donate and about pages.
+    body: ['Selection of fellows and the programming are both run by the Foundation itself.'],
     primary: { label: 'donate', href: org.donateUrl },
     secondary: { label: 'for fellows', slug: 'fellowship' },
     disclosure: lines.disclosure,
@@ -311,7 +313,7 @@ export const home = {
 
 export const donate = {
   label: 'donate',
-  heading: lines.subline,
+  heading: lines.sublineDonate,
   body: [
     'The Residency Foundation gives people with limited financial means the entrepreneurial programming and resources to build solutions to problems facing their communities.',
     'Fellows are selected on need and receive the Foundation’s programming, community and network.',
