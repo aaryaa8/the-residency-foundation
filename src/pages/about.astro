@@ -31,7 +31,7 @@ const g = about.governance;
         {about.board.people.map((person) => (
           <li class="board__row ruled">
             <p class="board__name key">{person.name}</p>
-            <p class="board__role">{tidy(person.role)}</p>
+            {person.role && <p class="board__role">{tidy(person.role)}</p>}
           </li>
         ))}
       </ul>

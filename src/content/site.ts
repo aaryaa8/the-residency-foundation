@@ -144,6 +144,20 @@ export const lines = {
   // Approved disclosure line. Wording is unverified against HCB's requirements.
   disclosure:
     'The Residency Foundation is fiscally sponsored by The Hack Foundation (d.b.a. Hack Club), a 501(c)(3) nonprofit (EIN 81-2908499). Donations are tax-deductible to the extent allowed by law.',
+  // Placeholder for Section 3(E) of the HCB agreement, approved by Aaryaa on 30 November 2026 for
+  // review. Unverified: HCB's required wording is still pending. Shown in every footer and on the donate page.
+  discretion: 'Gifts are made to The Hack Foundation, which holds discretion and control over their use.',
+  // Giving through a donor-advised fund. Approved by Aaryaa, 30 November 2026.
+  dafGift:
+    'Gifts from a donor-advised fund are welcome. Recommend the grant to The Hack Foundation, EIN 81-2908499, and name The Residency Foundation in the grant note.',
+  dafTell: {
+    before: 'Please also write to',
+    between: 'and',
+    after: 'with the name of the fund and the amount, so the gift is credited to the Foundation.',
+  },
+  // Approved by Aaryaa, 30 November 2026. The interest form stays open to every country.
+  firstYearPlace:
+    'In the first year, the Foundation expects most fellows to be based in the United States. The interest form is open to people in every country.',
   status:
     'The Foundation is fiscally sponsored by Hack Club, a 501(c)(3), and its own 501(c)(3) is in progress.',
   deductibleToday:
@@ -238,7 +252,7 @@ export const home = {
       },
       {
         label: 'cohort',
-        // The cohort size is not stated on the website while the budget is being re-evaluated (Aaryaa, 24 November 2026).
+        // The cohort size is stated on the fellowship page only (Aaryaa, 30 November 2026).
         text: `Other builders to work alongside for the full ${fig('programWeeks')} weeks.`,
       },
       { label: 'stipend and resources', text: `A stipend of up to ${fig('stipend')}, plus access to compute, tools and mentors.` },
@@ -340,7 +354,9 @@ export const donate = {
   larger: 'To talk about a larger gift, write to',
   deductible: lines.deductibleToday,
   match: lines.employerMatch,
-  disclosure: lines.disclosure,
+  daf: lines.dafGift,
+  dafTell: lines.dafTell,
+  disclosure: `${lines.disclosure} ${lines.discretion}`,
   when: lines.firstCohort,
 };
 
@@ -368,7 +384,7 @@ export const fellowship = {
     },
     {
       title: 'selection',
-      text: `The Foundation runs the selection process, which is open and need-based, and it plans to publish the rubric.`,
+      text: `The Foundation runs the selection process, which is open and need-based, and it plans to publish the rubric. Each cohort is expected to have ${said('cohortSize')} fellows. ${lines.firstYearPlace}`,
     },
     {
       title: 'after the program',
@@ -491,8 +507,9 @@ export const about = {
     label: 'board and officers',
     people: [
       { name: 'Neftalí Vélez', role: 'President, The Residency Foundation' },
-      { name: 'Jessica “Jesi” Hansen', role: 'Secretary, independent director' },
-      { name: 'Treasurer', role: 'Independent director, to be confirmed' },
+      { name: 'Jessica Hansen', role: 'Secretary, independent director' },
+      // Role not shown until Nef confirms it (Aaryaa, 30 November 2026).
+      { name: 'Carolena León', role: '' },
     ],
   },
   contact: { label: 'contact', emails: org.emails },
@@ -528,6 +545,11 @@ export const faq = {
       id: 'match',
       q: 'Can my employer match my gift?',
       a: [lines.employerMatch],
+    },
+    {
+      id: 'daf',
+      q: 'Can I give through a donor-advised fund?',
+      a: [`${lines.dafGift} ${lines.dafTell.before} ${org.emails[1]} ${lines.dafTell.between} ${org.emails[0]} ${lines.dafTell.after}`],
     },
     {
       id: 'where',
@@ -577,7 +599,7 @@ export const faq = {
     {
       id: 'apply',
       q: 'Who can apply?',
-      a: [`Applications are expected to open in ${fig('firstCohortYear')}. The Foundation runs the selection process, which is open and need-based, and it plans to publish the rubric.`],
+      a: [`Applications are expected to open in ${fig('firstCohortYear')}. The Foundation runs the selection process, which is open and need-based, and it plans to publish the rubric.`, lines.firstYearPlace],
     },
     {
       id: 'after',
@@ -611,7 +633,7 @@ export const faq = {
 
 export const footer = {
   name: org.name,
-  disclosure: lines.disclosure,
+  disclosure: `${lines.disclosure} ${lines.discretion}`,
   separate: lines.separate,
   links: [
     { label: 'donate', slug: 'donate' },

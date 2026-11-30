@@ -35,6 +35,7 @@ import { tidy } from '../site/text';
       <p>{tidy(donate.designate)}</p>
       <p>{tidy(donate.deductible)}</p>
       <p>{tidy(donate.match)}</p>
+      <p>{tidy(donate.daf)} {donate.dafTell.before} <a class="link link--set" href={`mailto:${org.emails[1]}`}>{org.emails[1]}</a> {donate.dafTell.between} <a class="link link--set" href={`mailto:${org.emails[0]}`}>{org.emails[0]}</a> {tidy(donate.dafTell.after)}</p>
       <p>{donate.larger} <a class="link link--set" href={`mailto:${org.majorGiftsEmail}`}>{org.majorGiftsEmail}</a>.</p>
     </div>
   </Section>
