@@ -7,8 +7,8 @@ export const tidy = (text: string) =>
   text
     .replace(/The Residency Foundation/g, `The${NB}Residency${NB}Foundation`)
     .replace(/The Residency(?=[ ,.;:])/g, `The${NB}Residency`)
-    // a number stays on the same line as what it is hyphenated to: "12-week", "81-2908499"
-    .replace(/(\d)-(?=[a-z0-9])/g, '$1-\u2060')
+    // a hyphenated word or number stays on 1 line: "12-week", "81-2908499", "real-time"
+    .replace(/(?<=[A-Za-z0-9])-(?=[A-Za-z0-9])/g, '-\u2060')
     .replace(/The Hack Foundation/g, `The${NB}Hack${NB}Foundation`)
     .replace(/Hack Club/g, `Hack${NB}Club`)
     .replace(/San Francisco/g, `San${NB}Francisco`)

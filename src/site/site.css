@@ -112,7 +112,7 @@ html { scroll-padding-top: calc(var(--nav-h) + var(--s32)); }
 body { overflow-x: clip; }
 main { position: relative; display: block; padding-bottom: var(--gap-l); }
 main:focus { outline: none; }
-p, h1, h2, h3, ul, ol, dl, dt, dd, figure { margin: 0; }
+p, h1, h2, h3, h4, ul, ol, dl, dt, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 p { text-wrap: pretty; }
 /* a run of words tied together still breaks if it is wider than its column (narrow screens, wide text spacing) */
@@ -389,7 +389,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .btn--track { background: var(--tk); color: var(--white); }
 .btn--track svg { color: var(--white); }
 .btn--track:hover, .btn--track:focus-visible, .btn--track:active { background: var(--ink); }
-.btn--track:active svg { color: var(--white); }
+.btn--track:hover svg, .btn--track:focus-visible svg, .btn--track:active svg { color: var(--white); }
 
 .tkrow { display: grid; grid-template-columns: var(--g6); align-items: baseline; padding-block: var(--row-l); }
 .tkrow > .sec__title { grid-column: 1 / 4; }
@@ -404,11 +404,10 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .tkcard__body > .sec__title, .tkcard__body > .statement { padding-inline: var(--pad); }
 .tkcard__body > .btn { grid-column: 1 / 3; }
 .tkcard__body > .fold { margin-top: var(--s8); }
-.tk__builds { display: grid; gap: var(--s8); }
+.tk__builds { display: grid; gap: var(--s8); max-width: var(--measure); }
 .tk__builds > li { position: relative; padding-left: var(--s24); }
 .tk__builds > li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: var(--s8); height: var(--s8); background: var(--tk); }
 .tk__look { display: grid; gap: var(--s8); margin-top: var(--s8); }
-.tk__label { font-family: var(--serif); font-weight: 300; font-size: var(--t-row); line-height: 1.15; letter-spacing: var(--tr-serif); margin: 0; }
 .tkcard .fold__a { padding-bottom: 0; }
 .tk__after { display: grid; grid-template-columns: var(--g6); row-gap: var(--s16); margin-top: var(--s56); }
 .tk__after > p { grid-column: 3 / 7; padding-inline: var(--pad); }
@@ -426,8 +425,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
   .tkrow { display: block; }
   .tkrow > .sec__title { margin-bottom: var(--s16); }
   .tkrow > p { max-width: var(--measure); }
-  .tkcard__fig { grid-column: 1 / 3; }
-  .tkcard__body { grid-template-columns: var(--g4); }
+  .tkcard__body > .sec__title { margin-bottom: 0; }
   .tkcard__body > .btn { grid-column: 1 / 4; }
   .tk__after > p { grid-column: 1 / 6; }
   .tkgive > li { grid-template-columns: var(--g6); }
@@ -442,6 +440,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
   .tkcard__body { display: block; }
   .tkcard__body > * + * { margin-top: var(--s16); }
   .tkcard__body > .btn { margin-top: var(--s24); }
+  .tkcard__body > .fold { margin-top: var(--s32); }
   .tk__after { display: block; margin-top: var(--s40); }
   .tk__after > p + p { margin-top: var(--s16); }
   .tkgive > li { display: block; }

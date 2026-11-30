@@ -14,7 +14,7 @@ const rows = (value: unknown, path: string, out: Row[] = []): Row[] => {
   return out;
 };
 // internal addresses and settings are left out; only words a visitor can read are listed
-const skip = (r: Row) => /(\.href|\.slug|\.id|\.type|\.key|Url|\.endpoint|\.(figures|ids)\[\d+\])$/.test(r.key) || /^https?:\/\//.test(r.text);
+const skip = (r: Row) => /(\.href|\.slug|\.id|\.type|\.key|\.colour|\.image|Url|\.endpoint|\.(figures|ids)\[\d+\])$/.test(r.key) || /^https?:\/\//.test(r.text);
 const groups = [
   { title: 'Home', page: '', data: site.home, name: 'home' },
   { title: 'Donate', page: 'donate', data: site.donate, name: 'donate' },
