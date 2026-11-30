@@ -146,7 +146,11 @@ export const lines = {
     'The Residency Foundation enables human potential by educating people with limited financial means to address problems facing their communities.',
   ownSelection:
     'The Residency Foundation runs its own selection and its own programming.',
-  cost: 'Programs are free or need-based.',
+  // Approved by Aaryaa, 30 November 2026. Replaces "Programs are free or need-based." Counsel has not
+  // reviewed the fee, and the filing mission in the FAQ says "free programs" with "no fees".
+  cost: 'The fellowship is free for fellows with limited financial means. Other fellows pay a fee based on what they can afford.',
+  // Approved by Aaryaa, 30 November 2026, from the budget. It names no figure and no fee.
+  adminCosts: 'A portion of every gift covers the administrative costs of running the Foundation, and the remainder funds the fellowship.',
   // How to route an employer match through the fiscal sponsor. Wording as in the donor deck
   // and one-pager, 24 November 2026.
   employerMatch:
@@ -320,32 +324,32 @@ export const donate = {
   ],
   money: lines.programmingMoney,
   levelsLabel: 'ways to give',
+  // Gift levels from the 2027 budget. Pending Nick and Nef; shown on the draft site at Aaryaa's word,
+  // 30 November 2026. The project grant is left out of the scholarship's description for now, and the
+  // stipend gift appears as a sentence with no figure of its own.
   levels: [
     {
       key: 'scholarship',
       label: 'full scholarship',
       amount: fig('scholarship'),
-      text: `A full scholarship is expected to fund 1 fellow for ${fig('programWeeks')} weeks, covering curriculum, cohort and introductions, and it can carry your name.`,
-    },
-    {
-      key: 'namedFellowship',
-      label: 'named fellowship',
-      amount: fig('namedFellowship'),
-      text: 'A gift at this level is expected to fund a fellowship that can carry your name.',
+      text: `A full scholarship is expected to fund what 1 fellow receives during the ${fig('programWeeks')}-week program: a stipend and access to compute, tools and mentors, and it can carry your name.`,
     },
     {
       key: 'cohortSponsorship',
       label: 'cohort sponsorship',
       amount: fig('cohortSponsorship'),
-      text: 'A cohort sponsorship is expected to support a full cohort of fellows.',
+      text: `A cohort sponsorship is expected to fund what a full cohort of ${said('cohortSize')} fellows receives during the ${fig('programWeeks')}-week program, and the cohort can carry your name.`,
     },
   ],
+  // NEW, on Aaryaa's direction: a smaller gift is described in words, with no second figure beside the stipend.
+  partStipend: 'A gift of any amount can also fund part of a fellow’s stipend.',
+  admin: lines.adminCosts,
   button: { label: 'donate', href: org.donateUrl },
   // NEW
   buttonNote: 'The donation form opens in a new tab on HCB, the fiscal sponsorship platform run by Hack Club.',
   // NEW. Uses the optional message field on the HCB donation form.
   // Approved by Aaryaa, 30 November 2026.
-  designate: 'A donor can direct a gift to 1 track by naming it in the message field of the donation form. Gifts with no track named support the Foundation’s programs.',
+  designate: 'A donor can name a preferred track in the message field of the donation form. The Foundation records each preference.',
   // NEW
   larger: 'To talk about a larger gift, write to',
   deductible: lines.deductibleToday,
@@ -486,7 +490,7 @@ export const fellowship = {
 export const about = {
   label: 'about',
   heading: lines.missionFirstSentence,
-  body: `The Foundation gives people with limited financial means the entrepreneurial programming and resources to build solutions to problems facing their communities. Fellows are selected on need and receive the Foundation’s programming, community and network. Programs are free or need-based, and the first cohort is planned for ${fig('firstCohortDate')}.`,
+  body: `The Foundation gives people with limited financial means the entrepreneurial programming and resources to build solutions to problems facing their communities. Fellows are selected on need and receive the Foundation’s programming, community and network. ${lines.cost} The first cohort is planned for ${fig('firstCohortDate')}.`,
   governance: {
     title: 'governance',
     items: [
@@ -554,7 +558,7 @@ export const faq = {
       q: 'Where does my money go?',
       // Edited for the website: the raise total is removed and the gift levels
       // appear on the donate page only.
-      a: [`Your gift is expected to go to programming for fellows, which covers the curriculum, the cohort, stipends of up to ${fig('stipend')}, resources such as compute, tools and mentors, and introductions. ${lines.programmingMoney}`],
+      a: [`${lines.adminCosts} The fellowship covers the curriculum, the cohort, stipends of up to ${fig('stipend')}, resources such as compute, tools and mentors, and introductions. ${lines.programmingMoney}`],
     },
     {
       id: 'residency',
@@ -587,7 +591,7 @@ export const faq = {
     {
       id: 'cost',
       q: 'What does it cost?',
-      a: ['Programs are free or need-based. The Foundation takes no equity, and fellows retain ownership of what they build.'],
+      a: [`${lines.cost} The Foundation takes no equity, and fellows retain ownership of what they build.`],
     },
     {
       id: 'move',
