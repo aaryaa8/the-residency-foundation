@@ -79,7 +79,8 @@ const last = (i: number, list: unknown[]) => i === list.length - 1;
 
   <!-- the team, then how success is measured -->
   <Section title={home.lineage.title} id="team" rule>
-    <ul class="figs sec__wide" slot="wide" role="list">
+    <p class="small figs__of sec__wide" slot="wide" data-rise>{home.lineage.source}</p>
+    <ul class="figs" slot="wide" role="list">
       {lineage.map((k, i) => (
         <li class="fig" data-rise style={`--d:${i * 60}ms`}>
           <span class="fig__n">{fig(k)}</span>

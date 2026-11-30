@@ -168,7 +168,7 @@ export const lines = {
   status:
     'The Foundation is fiscally sponsored by Hack Club, a 501(c)(3), and its own 501(c)(3) is in progress.',
   deductibleToday:
-    'Because the Foundation is fiscally sponsored by Hack Club, a 501(c)(3), your gift is tax-deductible today.',
+    'Because the Foundation is fiscally sponsored by Hack Club, a 501(c)(3), your gift is tax-deductible to the extent allowed by law.',
   // NEW
   separate:
     'The Residency Foundation is separate from The Residency. It has its own board, runs its own selection and its own programming, and is forming its own 501(c)(3).',
@@ -203,10 +203,12 @@ export const home = {
         text: 'Higher education tends to focus on theory, so many graduates have had limited practice in researching a problem, testing an idea and building something that addresses it.',
       },
       {
-        text: 'Testing an idea can take years and can be capital-intensive, and not everyone has the savings to do it.',
+        // NEW
+        text: 'Testing an idea can take years and a lot of money, and many people lack the savings for it.',
       },
       {
-        text: 'The entrepreneurial community, including founders, investors and operators, is largely concentrated in hubs like San Francisco and New York, where there is greater access to resources. These places also have some of the highest costs of living in the country, which puts them out of reach for a lot of people.',
+        // NEW
+        text: 'Founders, investors and operators are concentrated in a few cities such as San Francisco and New York, and so are the communities, events and connections that help a new company start. Those cities are among the most expensive places to live in the country, and many people lack the means to move there.',
       },
     ],
   },
@@ -268,6 +270,8 @@ export const home = {
   lineage: {
     title: 'the team',
     figures: ['houses', 'alumni', 'acceptance'], // keys in figures.json
+    // A small line above the 3 figures, saying whose they are (Aaryaa, 30 November 2026).
+    source: 'the residency',
     // Approved lineage line with 14 houses. Investor and advisor names appear
     // only in the FAQ answer, never here.
     text: `The Foundation was started by the team behind The Residency, whose ${fig('houses')} houses worldwide have hosted ${said('alumni')} founders and researchers.`,
@@ -338,7 +342,8 @@ export const donate = {
   // NEW
   buttonNote: 'The donation form opens in a new tab on HCB, the fiscal sponsorship platform run by Hack Club.',
   // NEW. Uses the optional message field on the HCB donation form.
-  designate: 'A gift can support the Foundation in general, or it can be directed to a specific track. To direct a gift, name the track in the message field of the donation form. If a track does not run, the gift supports the Foundation’s programs in general.',
+  // Approved by Aaryaa, 30 November 2026.
+  designate: 'A donor can direct a gift to 1 track by naming it in the message field of the donation form. Gifts with no track named support the Foundation’s programs.',
   // NEW
   larger: 'To talk about a larger gift, write to',
   deductible: lines.deductibleToday,
@@ -356,12 +361,12 @@ export const donate = {
 export const fellowship = {
   label: 'fellowship',
   // NEW
-  heading: `Applications are expected to open in ${fig('firstCohortYear')}.`,
+  heading: `Applications are expected to open in ${fig('applicationsOpen')}.`,
   intro: `The fellowship is ${fig('programWeeks')} weeks of entrepreneurial programming for people selected on need.`,
   sections: [
     {
       title: 'the program',
-      text: `Fellows get the Foundation’s hands-on entrepreneurship programming, a cohort of builders, a stipend of up to ${fig('stipend')}, access to compute, tools and mentors, and guided introductions to the investors, researchers and operators in San Francisco.`,
+      text: `Fellows get the Foundation’s hands-on entrepreneurship programming, a cohort of builders and a stipend of up to ${fig('stipend')}. Fellows also get access to compute, tools and mentors, and guided introductions to the investors, researchers and operators in San Francisco.`,
     },
     {
       title: 'the cost',
@@ -487,7 +492,8 @@ export const about = {
       { label: 'selection and programming', text: 'The Foundation chooses its own fellows and runs its own programming.' },
       {
         label: 'dealings',
-        text: 'Dealings with The Residency are priced at cost, approved by the independent directors and disclosed.',
+        // Approved by Aaryaa, 30 November 2026. Replaces "priced at cost", which is ambiguous.
+        text: 'When the Foundation uses staff time from The Residency, it plans to repay the cost of that time. The Residency provides its curriculum and its name free of charge. The independent directors approve each arrangement, and the Foundation discloses it.',
       },
     ],
     status: lines.status,
@@ -523,8 +529,8 @@ export const faq = {
     },
     {
       id: 'why',
-      q: 'Why is a for-profit residency starting a nonprofit?',
-      a: ['A lot of capable builders cannot afford the programming, community and resources that can help turn an idea into a company. The Residency serves people who are able to come to San Francisco, and the Foundation is being set up to reach people who are not, with fellows selected on need and programs funded by donations. The Foundation has its own board with an independent majority and runs its own selection and its own programming, and its dealings with The Residency are priced at cost and disclosed.'],
+      q: 'Why did the team behind The Residency start a nonprofit?',
+      a: ['A lot of capable builders cannot afford the programming, community and resources that can help turn an idea into a company. The Foundation is being set up to reach people with limited financial means, with fellows selected on need and programs funded by donations. The Foundation has its own board with an independent majority and runs its own selection and its own programming, and the independent directors approve each arrangement with The Residency.'],
     },
     {
       id: 'deductible',
@@ -551,7 +557,7 @@ export const faq = {
     {
       id: 'residency',
       q: 'Does any of it go to The Residency?',
-      a: ['No, donations fund the Foundation’s programming. Where the Foundation uses a Residency service, it pays a documented at-cost rate approved by the independent directors and disclosed in its filings.'],
+      a: ['Donations fund the Foundation’s programming. When the Foundation uses staff time from The Residency, it plans to repay the cost of that time, and The Residency provides its curriculum and its name free of charge. The independent directors approve each arrangement, and the Foundation discloses it in its filings.'],
     },
     {
       id: 'who',
@@ -574,7 +580,7 @@ export const faq = {
     {
       id: 'get',
       q: 'What do fellows get?',
-      a: [`Fellows get the Foundation’s hands-on entrepreneurship programming, a cohort of builders, a stipend of up to ${fig('stipend')}, access to compute, tools and mentors, and guided introductions to the investors, researchers and operators in San Francisco. Fellows can take part in person, remote or hybrid.`],
+      a: [`Fellows get the Foundation’s hands-on entrepreneurship programming, a cohort of builders and a stipend of up to ${fig('stipend')}. Fellows also get access to compute, tools and mentors, and guided introductions to the investors, researchers and operators in San Francisco. Fellows can take part in person, remote or hybrid.`],
     },
     {
       id: 'cost',
@@ -584,12 +590,12 @@ export const faq = {
     {
       id: 'move',
       q: 'Do I have to move to San Francisco?',
-      a: ['No, a fellowship can run in person, remote or hybrid, and the Foundation plans to agree on the format with each fellow at selection.'],
+      a: ['A fellowship can run in person, remotely or in a hybrid format, and the Foundation plans to agree on the format with each fellow at selection.'],
     },
     {
       id: 'apply',
       q: 'Who can apply?',
-      a: [`Applications are expected to open in ${fig('firstCohortYear')}. The Foundation runs the selection process, which is open and need-based, and it plans to publish the rubric.`, lines.firstYearPlace],
+      a: [`Applications are expected to open in ${fig('applicationsOpen')}. The Foundation runs the selection process, which is open and need-based, and it plans to publish the rubric.`, lines.firstYearPlace],
     },
     {
       id: 'after',

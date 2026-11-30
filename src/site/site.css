@@ -444,7 +444,9 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 }
 
 /* the team: 3 figures, each with its caption directly under it */
-.figs { display: flex; flex-wrap: wrap; row-gap: var(--s32); }
+/* a small line above the figures says whose they are */
+.figs__of { padding-inline: var(--pad); }
+.figs { display: flex; flex-wrap: wrap; row-gap: var(--s32); margin-top: var(--s16); }
 /* a third of the row each; a figure too wide for its column (very large text) moves to its own line */
 .fig { flex: 1 0 calc(100% / 3); min-width: min-content; padding-inline: var(--pad); }
 .fig__n { display: block; font-family: var(--serif); font-weight: 300; font-size: var(--t-amount); line-height: 0.92; letter-spacing: var(--tr-num); color: var(--fg); font-variant-numeric: lining-nums; white-space: nowrap; }
