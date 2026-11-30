@@ -590,7 +590,7 @@ export const faq = {
     {
       id: 'move',
       q: 'Do I have to move to San Francisco?',
-      a: ['A fellowship can run in person, remotely or in a hybrid format, and the Foundation plans to agree on the format with each fellow at selection.'],
+      a: ['A fellowship can run in person, remote or hybrid, and the Foundation plans to agree on the format with each fellow at selection.'],
     },
     {
       id: 'apply',
