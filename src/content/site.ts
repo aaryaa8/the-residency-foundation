@@ -188,6 +188,114 @@ export const lines = {
 // Home
 // ---------------------------------------------------------------------------
 
+// The 5 cause tracks. Every line is NEW: Aaryaa, 30 November 2026 (Cowork: fellowship tracks).
+// `colour` names a token in src/base/tokens.css; `image` is a file in public/img/tracks/.
+const trackList = [
+  {
+    key: 'climate',
+    name: 'Climate',
+    colour: '--track-climate',
+    image: 'climate',
+    // NEW
+    question: 'Want to help someone from a wildfire-hit town build an early-warning tool for their neighbors?',
+    // NEW
+    why: 'Heat, wildfire, flooding and polluted air often reach some neighborhoods first, and the people who live there tend to see the problem early and know what would help. The Foundation would like to give builders from these communities the training and support to research what their neighborhoods face and to build tools that cut emissions or help people prepare.',
+    // NEW
+    buildIntro: 'Fellows in this track might work on projects such as:',
+    // NEW
+    builds: [
+      'an early-warning text service for wildfire smoke in their town',
+      'a low-cost air-quality monitor for blocks next to a freeway',
+      'a tool that helps renters and small landlords find rebates for heat pumps and solar panels',
+    ],
+    // NEW
+    lookFor: 'people from wildfire-hit towns, neighborhoods next to freeways and ports, and coastal communities facing floods.',
+  },
+  {
+    key: 'health',
+    name: 'Health',
+    colour: '--track-health',
+    image: 'health',
+    // NEW
+    question: 'Want to back a rural clinic nurse building software that shortens the wait for a specialist?',
+    // NEW
+    why: 'Long waits for care and long drives to reach it often fall hardest on people far from major hospitals and on families caring for someone at home. The Foundation would like to give builders who see these gaps up close the training and support to research them and to build what makes care easier to reach.',
+    // NEW
+    buildIntro: 'Fellows in this track might work on projects such as:',
+    // NEW
+    builds: [
+      'software that helps a small clinic book specialist visits by video',
+      'a tool that lets a family caregiver coordinate medications and appointments with relatives',
+      'a telehealth service designed with a tribal health clinic',
+    ],
+    // NEW
+    lookFor: 'clinic nurses and medical assistants, family caregivers, and tribal citizens.',
+  },
+  {
+    key: 'ai-safety',
+    name: 'AI Safety for Communities',
+    colour: '--track-ai-safety',
+    image: 'ai-safety',
+    // NEW
+    question: 'Want to help a former medical interpreter test whether AI chatbots give safe health answers in the languages their community speaks?',
+    // NEW
+    why: 'AI systems answer health questions, screen job applications and explain public benefits for people across the country, and the research that tests whether they are safe is largely concentrated in a few labs and cities. The Foundation would like to give people from the communities these systems affect the training and support to research how AI fails there and to build what makes it safer.',
+    // NEW
+    buildIntro: 'Fellows in this track might work on projects such as:',
+    // NEW
+    builds: [
+      'a set of tests that checks whether health chatbots give safe answers in the languages spoken in their neighborhood',
+      'research into why language models give confident wrong answers about medication doses',
+      'a tool that lets a small clinic or school check an AI product before they adopt it',
+    ],
+    // NEW
+    lookFor: 'self-taught engineers, researchers without a PhD, and people who have seen AI systems fail in their own communities.',
+  },
+  {
+    key: 'everyday-access',
+    name: 'Everyday Access',
+    colour: '--track-access',
+    image: 'everyday-access',
+    // NEW
+    question: 'Want to back a Deaf developer building real-time captioning tools for the Deaf community?',
+    // NEW
+    why: 'Phone lines, forms and service counters often assume that a person hears, sees and reads English with ease, so a lot of people wait longer for help with basic tasks. The Foundation would like to give builders who live with these barriers the training and support to build tools that make everyday services work for more people.',
+    // NEW
+    buildIntro: 'Fellows in this track might work on projects such as:',
+    // NEW
+    builds: [
+      'real-time captions for pharmacy and bank counters',
+      'a translation tool for parent-teacher meetings and clinic visits',
+      'a plain-language guide that walks people through a benefits application',
+    ],
+    // NEW
+    lookFor: 'Deaf and disabled builders, people who grew up translating for their families, and people who have guided relatives through public benefits applications.',
+  },
+  {
+    key: 'education-opportunity',
+    name: 'Education and Opportunity',
+    colour: '--track-education',
+    image: 'education-opportunity',
+    // NEW
+    question: 'Want to help someone who is first in their family to attend college build the app they are already coding between shifts?',
+    // NEW
+    why: 'Testing an idea takes time and savings, and both are hard to find for someone working between shifts, aging out of foster care or starting over after a layoff. The Foundation would like to give these builders the training and support to start something of their own.',
+    // NEW
+    buildIntro: 'Fellows in this track might work on projects such as:',
+    // NEW
+    builds: [
+      'a business started by a warehouse worker whose job was automated',
+      'a logistics company built on skills a veteran gained in the military',
+      'a business that hires other people coming home from prison',
+    ],
+    // NEW
+    lookFor: 'people who are first in their family to attend college, former foster youth, and people starting over after a layoff, military service or prison.',
+  },
+];
+
+/** The address of the donation form with a track's name already in its message field. */
+export const giveTo = (name: string) => `${org.donateUrl}?message=${encodeURIComponent(name)}`;
+
 export const home = {
   hero: {
     heading: lines.master,
@@ -219,21 +327,25 @@ export const home = {
     ],
   },
 
-  // "The fellowship" is the 12-week program. A "track" is 1 of the sample groupings below,
-  // and the tracks sit in 4 categories. The tracks are ideas, not a fixed list.
-  // Source: Aaryaa, 17 and 19 November 2026.
+  // "The fellowship" is the 12-week program. A "track" is 1 of the 5 causes below.
+  // Aaryaa, 30 November 2026 (Cowork: fellowship tracks). The 5 tracks replace the earlier
+  // list of track names and its categories.
   tracks: {
     title: 'the tracks',
-    intro: ['The tracks below are ideas, and the list may change.'],
-    groups: [
-      { name: 're-entry', tracks: ['Returning Citizens', 'Veterans Re-entering', 'Displaced Workers'] },
-      {
-        name: 'overlooked builders',
-        tracks: ['Former Foster Youth', 'First-Generation Builders', 'Caregivers', 'Deaf and Disabled Builders'],
-      },
-      { name: 'communities', tracks: ['Tribal Nations', 'Disaster-Struck Communities', 'Climate-Frontline'] },
-      { name: 'open problems', tracks: ['Language Access', 'Rural Clinicians', 'Public-Interest AI'] },
-    ],
+    // NEW. Aaryaa, 30 November 2026 (Cowork: fellowship tracks). The number is counted from the list.
+    intro: [`Fellows work in ${trackList.length} tracks, and each track pairs a cause with the builders who know it firsthand.`],
+    // NEW. Aaryaa, 30 November 2026 (Cowork: fellowship tracks). Shown once on a page.
+    funds: `A gift to any track funds the same program for its fellows: entrepreneurship programming, a stipend of up to ${fig('stipend')}, and access to compute, tools and mentors.`,
+    // NEW. Aaryaa, 30 November 2026 (Cowork: fellowship tracks). Shown once on a page.
+    illustrations: 'The builders described in these tracks are illustrations of who the Foundation would like to support.',
+    // NEW. Aaryaa, 30 November 2026 (Cowork: fellowship tracks). Shown once on a page.
+    directed: `A donor can direct a gift to 1 or more tracks by naming them in the message field of the donation form. Gifts with no track named support all ${trackList.length} tracks.`,
+    // PLACEHOLDER. A gift to a track that does not run: the wording waits on HCB under Section 3(E)
+    // of the fiscal sponsorship agreement. Nothing is shown while this is empty.
+    notRun: '',
+    // NEW. Labels inside a track's card. Aaryaa, 30 November 2026 (Cowork: fellowship tracks).
+    labels: { give: 'give to', why: 'why it matters', lookFor: 'builders we look for' },
+    list: trackList,
     // Wording approved by Aaryaa, 19 November 2026.
     close:
       'The Foundation would like to create pathways for builders in these tracks to learn entrepreneurship, find a community and receive guided introductions to investors, researchers and operators.',
@@ -348,8 +460,6 @@ export const donate = {
   // NEW
   buttonNote: 'The donation form opens in a new tab on HCB, the fiscal sponsorship platform run by Hack Club.',
   // NEW. Uses the optional message field on the HCB donation form.
-  // Approved by Aaryaa, 30 November 2026.
-  designate: 'A donor can name a preferred track in the message field of the donation form. The Foundation records each preference.',
   // NEW
   larger: 'To talk about a larger gift, write to',
   deductible: lines.deductibleToday,

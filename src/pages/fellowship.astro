@@ -4,11 +4,12 @@ import Hero from '../site/Hero.astro';
 import Section from '../site/Section.astro';
 import Req from '../site/Req.astro';
 import Icon from '../base/Icon.astro';
-import { fellowship, home, ui, forms } from '../content/site';
-import { link } from '../base/url';
+import { fellowship, home, ui, forms, giveTo } from '../content/site';
+import { link, asset } from '../base/url';
 import { tidy } from '../site/text';
 
 const form = fellowship.form;
+const tracks = home.tracks;
 type Field = { id: string; label: string; type: string; required: boolean; options?: string[]; hint?: string; maxLength?: number };
 const fields = form.fields as Field[];
 const wide = (f: Field) => ['textarea', 'checkboxes', 'checkbox'].includes(f.type);
@@ -35,15 +36,35 @@ const auto: Record<string, string> = { name: 'name', email: 'email', country: 'c
 
   <Section title={home.tracks.title} id="tracks" rule>
     <div class="prose lead" data-rise>{home.tracks.intro.map((t) => <p>{tidy(t)}</p>)}</div>
-    <div class="tq sec__wide" slot="wide">
-      {home.tracks.groups.map((g, i, all) => (
-        <div class:list={['tq__cell ruled', i >= all.length - 2 && 'ruled--end']}>
-          <h3 class="sec__title sec__title--s" data-rise style={`--d:${(i % 2) * 120}ms`}>{g.name}</h3>
-          <ul class="tq__list" role="list">
-            {g.tracks.map((n, k) => <li class="key" data-rise style={`--d:${(i % 2) * 120 + 60 + k * 60}ms`}>{n}</li>)}
-          </ul>
-        </div>
+    <div class="sec__wide" slot="wide">
+      {tracks.list.map((t, i, all) => (
+        <article class:list={['tkcard ruled', i === all.length - 1 && 'ruled--end']} id={`track-${t.key}`} style={`--tk:var(${t.colour})`} data-rise>
+          <figure class="tkcard__fig"><img src={asset(`img/tracks/${t.image}.webp`)} alt="" width="1000" height="1000" loading="lazy" decoding="async" /></figure>
+          <div class="tkcard__body">
+            <h3 class="sec__title sec__title--s tk__name">{t.name}</h3>
+            <p class="statement">{tidy(t.question)}</p>
+            <a class="btn btn--track" href={giveTo(t.name)} target="_blank" rel="noopener"><span>{tracks.labels.give} {t.name}<span class="visually-hidden"> ({ui.newTab})</span></span><Icon name="play" size={22} /></a>
+            <details class="fold ruled">
+              <summary>
+                <h4 class="fold__q">{tracks.labels.why}</h4>
+                <span class="fold__x" aria-hidden="true"></span>
+              </summary>
+              <div class="fold__a">
+                <p>{tidy(t.why)}</p>
+                <p>{t.buildIntro}</p>
+                <ul class="tk__builds" role="list">{t.builds.map((b) => <li>{b}</li>)}</ul>
+                <div class="tk__look"><h4 class="tk__label">{tracks.labels.lookFor}</h4><p>{tidy(t.lookFor)}</p></div>
+              </div>
+            </details>
+          </div>
+        </article>
       ))}
+    </div>
+    <div class="tk__after" slot="wide" data-rise>
+      <p class="lead">{tidy(tracks.funds)}</p>
+      <p class="lead">{tidy(tracks.directed)}</p>
+      {tracks.notRun && <p class="lead">{tidy(tracks.notRun)}</p>}
+      <p class="small">{tidy(tracks.illustrations)}</p>
     </div>
   </Section>
 

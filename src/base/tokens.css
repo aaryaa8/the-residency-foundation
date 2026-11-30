@@ -51,6 +51,13 @@
   --ivory-15: rgba(250, 249, 232, 0.15);
   --red: #ac3d34;          /* corner markers on the parent site */
 
+  /* the 5 fellowship tracks, 1 colour each (Aaryaa, 30 November 2026). White text passes 4.5:1 on all 5. */
+  --track-climate: #4f6b45;
+  --track-health: #9c4a2b;
+  --track-ai-safety: #34567a;
+  --track-access: #6b4466;
+  --track-education: #2f6a6a;
+
   /* type families */
   --serif: 'Saigon', 'Saigon Fallback', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;

@@ -3,11 +3,14 @@ import Layout from '../site/Layout.astro';
 import Hero from '../site/Hero.astro';
 import Section from '../site/Section.astro';
 import Donate from '../site/Donate.astro';
-import { donate, org } from '../content/site';
+import Icon from '../base/Icon.astro';
+import { donate, org, home, ui, giveTo } from '../content/site';
 import { tidy } from '../site/text';
+
+const tracks = home.tracks;
 ---
 <Layout title={donate.label} current="donate" motion="a">
-  <Hero heading={donate.heading} wide plate={{ name: 'atlas' }}>
+  <Hero heading={donate.heading} wide plate={{ name: 'inventors' }}>
     <div class="actions">
       <Donate label={donate.button.label} href={donate.button.href} />
     </div>
@@ -34,11 +37,24 @@ import { tidy } from '../site/text';
     <div class="stack gap-40 lead" data-rise>
       <p>{tidy(donate.partStipend)}</p>
       <p>{tidy(donate.admin)}</p>
-      <p>{tidy(donate.designate)}</p>
       <p>{tidy(donate.deductible)}</p>
       <p>{tidy(donate.match)}</p>
       <p>{tidy(donate.daf)} {donate.dafTell.before} <a class="link link--set" href={`mailto:${org.emails[1]}`}>{org.emails[1]}</a> {donate.dafTell.between} <a class="link link--set" href={`mailto:${org.emails[0]}`}>{org.emails[0]}</a> {tidy(donate.dafTell.after)}</p>
       <p>{donate.larger} <a class="link link--set" href={`mailto:${org.majorGiftsEmail}`}>{org.majorGiftsEmail}</a>.</p>
     </div>
+  </Section>
+
+  <Section title={tracks.title} id="tracks" rule>
+    <p class="lead" data-rise>{tidy(tracks.directed)}</p>
+    <ul class="tkgive full flush" role="list">
+      {tracks.list.map((t, i, all) => (
+        <li class:list={['ruled', i === all.length - 1 && 'ruled--end']} style={`--tk:var(${t.colour})`} data-rise>
+          <h3 class="key tk__name">{t.name}</h3>
+          <a class="btn btn--track" href={giveTo(t.name)} target="_blank" rel="noopener"><span>{tracks.labels.give} {t.name}<span class="visually-hidden"> ({ui.newTab})</span></span><Icon name="play" size={22} /></a>
+        </li>
+      ))}
+    </ul>
+    <p class="lead gap-40" data-rise>{tidy(tracks.funds)}</p>
+    {tracks.notRun && <p class="lead" data-rise>{tidy(tracks.notRun)}</p>}
   </Section>
 </Layout>
