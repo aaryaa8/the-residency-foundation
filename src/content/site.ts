@@ -57,7 +57,7 @@ export const ui = {
     text: 'Please fill in this field.',
     email: 'Please enter an email address, for example name@example.com.',
     select: 'Please choose an option.',
-    check: 'Please tick this box to continue.',
+    check: 'Please check this box to continue.',
   },
 };
 
@@ -82,8 +82,8 @@ export const privacy = {
     {
       title: 'the information',
       text: [
-        'The interest form asks for your name, your email, where you are, what you are building, and the other answers you choose to give. The updates form asks for your email. Each response is saved with the time it was sent, the page it was sent from, and the boxes you ticked.',
-        `The interest form is for people aged ${fig('minimumAge')} or over.`,
+        'The interest form asks for your name, your email, where you are, what you are building, and the other answers you choose to give. The updates form asks for your email. Each response is saved with the time it was sent, the page it was sent from, and the boxes you checked.',
+        `The interest form is for people age ${fig('minimumAge')} or older.`,
       ],
     },
     {
@@ -369,7 +369,7 @@ export const fellowship = {
     },
     {
       title: 'the format',
-      text: 'A fellowship can run in person, remote or hybrid, and the Foundation plans to agree the format with each fellow at selection.',
+      text: 'A fellowship can run in person, remote or hybrid, and the Foundation plans to agree on the format with each fellow at selection.',
     },
     {
       title: 'selection',
@@ -584,7 +584,7 @@ export const faq = {
     {
       id: 'move',
       q: 'Do I have to move to San Francisco?',
-      a: ['No, a fellowship can run in person, remote or hybrid, and the Foundation plans to agree the format with each fellow at selection.'],
+      a: ['No, a fellowship can run in person, remote or hybrid, and the Foundation plans to agree on the format with each fellow at selection.'],
     },
     {
       id: 'apply',
