@@ -63,7 +63,7 @@ strong { font-weight: 600; }
 .page { width: 8.5in; height: 11in; display: flex; flex-direction: column; overflow: hidden; break-after: page; }
 .page:last-child { break-after: auto; }
 h1, h2, .num, .amount, .track .name { font-family: var(--display); font-weight: 300; letter-spacing: -0.035em; }
-h1 { font-size: 48pt; line-height: 0.97; }
+h1 { font-size: 46.5pt; line-height: 0.97; }
 h2 { font-size: 21pt; line-height: 1.02; }
 .label { font-size: 9.8pt; font-weight: 600; }
 .big { font-size: 14.2pt; line-height: 1.28; font-weight: 300; font-variation-settings: 'opsz' 28; text-wrap: balance; }
@@ -78,7 +78,7 @@ h2 { font-size: 21pt; line-height: 1.02; }
 .plate img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .plate::before, .plate::after { content: ''; position: absolute; width: 3pt; height: 3pt; background: var(--gold); top: -1.5pt; }
 .plate::before { left: -1.5pt; } .plate::after { right: -1.5pt; }
-.row { display: grid; grid-template-columns: var(--label) 1fr; gap: 0 0.28in; margin: 0 var(--pad); padding: 0.14in 0 0.17in; border-top: 0.75pt solid var(--ink); }
+.row { display: grid; grid-template-columns: var(--label) 1fr; gap: 0 0.28in; margin: 0 var(--pad); padding: 0.12in 0 0.15in; border-top: 0.75pt solid var(--ink); }
 .leadin { color: var(--ink-70); margin-bottom: 0.07in; }
 .gets { display: grid; grid-template-columns: 1fr 1fr; gap: 0.07in 0.36in; }
 .gets .label { margin-bottom: 1pt; }
@@ -105,6 +105,7 @@ h2 { font-size: 21pt; line-height: 1.02; }
 .band > .fine { margin-top: auto; padding-top: 0.14in; }
 
 /* page 2 */
+.page2 .row { padding: 0.15in 0 0.19in; }
 .page2 .row:first-child { margin-top: 0.38in; }
 .intro { font-size: 10.6pt; align-self: end; text-wrap: balance; }
 .wide { grid-column: 1 / -1; }
