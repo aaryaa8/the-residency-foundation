@@ -14,3 +14,17 @@ export const tidy = (text: string) =>
     .replace(/San Francisco/g, `San${NB}Francisco`)
     .replace(/\b(a|own) 501\(c\)\(3\)/g, `$1${NB}501(c)(3)`)
     .replace(/ (\S{1,10})$/, `${NB}$1`);
+
+// A body paragraph as HTML, with the phrases listed in `emphasis` (src/content/site.ts) set in bold.
+// The words are untouched: the text is tidied and escaped first, and the phrases are then wrapped.
+import { emphasis } from '../content/site';
+
+const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// a phrase is matched as it reads after tidying, whichever kind of space sits between its words
+const needle = (phrase: string) =>
+  escape(tidy(`${phrase} .`).slice(0, -2))
+    .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    .replace(/[ \u00a0]/g, '[ \u00a0]');
+const bold = new RegExp([...emphasis].sort((a, b) => b.length - a.length).map(needle).join('|'), 'g');
+
+export const rich = (text: string) => escape(tidy(text)).replace(bold, '<strong>$&</strong>');

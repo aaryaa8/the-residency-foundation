@@ -4,7 +4,7 @@ import Layout from '../site/Layout.astro';
 import Hero from '../site/Hero.astro';
 import Section from '../site/Section.astro';
 import { privacy } from '../content/site';
-import { tidy } from '../site/text';
+import { tidy, rich } from '../site/text';
 ---
 <Layout title={privacy.label} current="privacy" motion="a">
   <Hero heading={privacy.heading} />
@@ -13,7 +13,7 @@ import { tidy } from '../site/text';
     <Section title={section.title} id={`privacy-${i + 1}`} rule flush={i === 0}>
       <div class="prose lead" data-rise>
         {section.text.map((t, n, all) => (
-          <p>{tidy(t)}{section.email && n === all.length - 1 && <> <a class="link link--set" href={`mailto:${section.email}`}>{section.email}</a>.</>}</p>
+          <p><Fragment set:html={rich(t)} />{section.email && n === all.length - 1 && <> <a class="link link--set" href={`mailto:${section.email}`}>{section.email}</a>.</>}</p>
         ))}
       </div>
     </Section>

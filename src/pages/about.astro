@@ -3,7 +3,7 @@ import Layout from '../site/Layout.astro';
 import Hero from '../site/Hero.astro';
 import Section from '../site/Section.astro';
 import { about } from '../content/site';
-import { tidy } from '../site/text';
+import { tidy, rich } from '../site/text';
 
 const g = about.governance;
 ---
@@ -17,7 +17,7 @@ const g = about.governance;
       {g.items.map((item, i, all) => (
         <div class:list={['dl__row ruled', i === all.length - 1 && 'ruled--end']} data-rise style={`--d:${i * 40}ms`}>
           <dt class="key">{item.label}</dt>
-          <dd>{tidy(item.text)}</dd>
+          <dd set:html={rich(item.text)} />
         </div>
       ))}
     </dl>

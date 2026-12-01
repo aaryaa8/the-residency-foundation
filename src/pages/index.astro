@@ -8,7 +8,7 @@ import Qa from '../site/Qa.astro';
 import Icon from '../base/Icon.astro';
 import { link } from '../base/url';
 import { home, faq, fig, shown, figures, ui } from '../content/site';
-import { tidy } from '../site/text';
+import { tidy, rich } from '../site/text';
 
 const captions = figures as unknown as Record<string, { label: string }>;
 const lineage = home.lineage.figures.filter((k) => shown(k));
@@ -30,13 +30,13 @@ const last = (i: number, list: unknown[]) => i === list.length - 1;
   <Section title={home.problem.title} id="problem" rule flush>
     <div class="prose lead" data-rise>
       {home.problem.items.map((item) => (
-        <p>{tidy(item.text)}</p>
+        <p set:html={rich(item.text)} />
       ))}
     </div>
   </Section>
 
   <Section title={home.tracks.title} id="tracks">
-    <div class="prose lead" data-rise>{home.tracks.intro.map((t) => <p>{tidy(t)}</p>)}</div>
+    <div class="prose lead" data-rise>{home.tracks.intro.map((t) => <p set:html={rich(t)} />)}</div>
     <ul class="sec__wide" slot="wide" role="list">
       {home.tracks.list.map((t, i, all) => (
         <li class:list={['tkrow ruled', last(i, all) && 'ruled--end']} style={`--tk:var(${t.colour})`} data-rise>

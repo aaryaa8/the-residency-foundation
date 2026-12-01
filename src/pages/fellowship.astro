@@ -6,7 +6,7 @@ import Req from '../site/Req.astro';
 import Icon from '../base/Icon.astro';
 import { fellowship, home, ui, forms, giveTo } from '../content/site';
 import { link, asset } from '../base/url';
-import { tidy } from '../site/text';
+import { tidy, rich } from '../site/text';
 
 const form = fellowship.form;
 const tracks = home.tracks;
@@ -27,7 +27,7 @@ const auto: Record<string, string> = { name: 'name', email: 'email', country: 'c
         {fellowship.sections.map((s) => (
           <div class="facts__row ruled" data-rise>
             <h2 class="sec__title sec__title--s">{s.title}</h2>
-            <p class="lead">{tidy(s.text)}</p>
+            <p class="lead" set:html={rich(s.text)} />
           </div>
         ))}
       </div>
@@ -35,7 +35,7 @@ const auto: Record<string, string> = { name: 'name', email: 'email', country: 'c
   </section>
 
   <Section title={home.tracks.title} id="tracks" rule>
-    <div class="prose lead" data-rise>{home.tracks.intro.map((t) => <p>{tidy(t)}</p>)}</div>
+    <div class="prose lead" data-rise>{home.tracks.intro.map((t) => <p set:html={rich(t)} />)}</div>
     <div class="sec__wide" slot="wide">
       {tracks.list.map((t, i, all) => (
         <article class:list={['tkcard ruled', i === all.length - 1 && 'ruled--end']} id={`track-${t.key}`} style={`--tk:var(${t.colour})`} data-rise>
@@ -50,7 +50,7 @@ const auto: Record<string, string> = { name: 'name', email: 'email', country: 'c
                 <span class="fold__x" aria-hidden="true"></span>
               </summary>
               <div class="fold__a">
-                <p>{tidy(t.why)}</p>
+                <p set:html={rich(t.why)} />
                 <p>{tidy(t.buildIntro)}</p>
                 <ul class="tk__builds" role="list">{t.builds.map((b) => <li>{tidy(b)}</li>)}</ul>
                 <div class="tk__look"><h4 class="key">{tracks.labels.lookFor}</h4><p>{tidy(t.lookFor)}</p></div>
@@ -61,8 +61,8 @@ const auto: Record<string, string> = { name: 'name', email: 'email', country: 'c
       ))}
     </div>
     <div class="tk__after" slot="wide" data-rise>
-      <p class="lead">{tidy(tracks.funds)}</p>
-      <p class="lead">{tidy(tracks.directed)}</p>
+      <p class="lead" set:html={rich(tracks.funds)} />
+      <p class="lead" set:html={rich(tracks.directed)} />
       {tracks.notRun && <p class="lead">{tidy(tracks.notRun)}</p>}
       <p class="small">{tidy(tracks.illustrations)}</p>
     </div>

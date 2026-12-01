@@ -25,9 +25,14 @@ const groups = [
   { title: 'Navigation and footer', page: '', data: { nav: site.nav, footer: site.footer }, name: '' },
   { title: 'Forms and small interface words', page: 'fellowship', data: { forms: site.forms, ui: site.ui, org: { draftLabel: site.org.draftLabel, description: site.org.description } }, name: '' },
   { title: 'Lines used in more than 1 place', page: '', data: site.lines, name: 'lines' },
+  { title: 'Phrases set in bold inside paragraphs', page: '', data: site.emphasis, name: 'emphasis' },
   { title: 'Image descriptions (read aloud by screen readers)', page: '', data: site.placeholders, name: 'placeholders' },
   { title: 'Figures and their captions', page: '', data: Object.fromEntries(Object.entries(site.figures as Record<string, any>).filter(([k]) => !k.startsWith('_')).map(([k, v]) => [k, `${v.value}  ·  ${v.label}  ·  ${v.show ? 'shown' : 'hidden'}`])), name: 'figures' },
 ].map((g) => ({ ...g, rows: rows(g.data, g.name).filter((r) => !skip(r)) }));
+// every bold phrase has to appear somewhere in the copy, so a reworded line cannot silently lose its bold
+const words = rows({ ...site, emphasis: [] }, '').map((r) => r.text).join('\n');
+const stale = site.emphasis.filter((p) => !words.includes(p));
+if (stale.length) throw new Error(`Bold phrases that no longer appear in the copy: ${stale.join(' | ')}`);
 const total = groups.reduce((n, g) => n + g.rows.length, 0);
 ---
 <!doctype html>

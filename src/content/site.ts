@@ -740,6 +740,77 @@ export const faq = {
 };
 
 // ---------------------------------------------------------------------------
+// Bold phrases
+// ---------------------------------------------------------------------------
+
+// Phrases set in bold wherever they appear in a body paragraph, so a reader who skims a page
+// still meets the facts. The words of each line stay as they are above; this list only marks them.
+// It applies to section paragraphs and to answers. It never applies to headings, statements,
+// the disclosure, the footer or the filing mission.
+// Chosen by Claude on 1 December 2026 at Aaryaa's request. NEW: the choice of phrases needs her sign-off.
+// The build stops if a phrase here no longer appears in the copy.
+export const emphasis: string[] = [
+  // home: the problem, the tracks
+  'focus on theory',
+  'years and a lot of money',
+  'concentrated in a few cities',
+  'among the most expensive places to live',
+  `${trackList.length} tracks`,
+  // fellowship: the facts rows
+  `a stipend of up to ${fig('stipend')}`,
+  'guided introductions',
+  'free for fellows with limited financial means',
+  'a fee based on what they can afford',
+  'in person, remote or hybrid',
+  'open and need-based',
+  `${said('cohortSize')} fellows`,
+  'based in the United States',
+  'continue to own their work',
+  'for 2 years',
+  // fellowship: why each track matters
+  'reach some neighborhoods first',
+  'Long waits for care and long drives to reach it',
+  'largely concentrated in a few labs and cities',
+  'wait longer for help with basic tasks',
+  'time and savings',
+  // giving to a track
+  'funds the same program',
+  'naming them in the message field',
+  `support all ${trackList.length} tracks`,
+  // donate
+  'what 1 fellow receives',
+  `what a full cohort of ${said('cohortSize')} fellows receives`,
+  'A gift of any amount',
+  'administrative costs',
+  'tax-deductible to the extent allowed by law',
+  'The Hack Foundation, EIN 81-2908499',
+  'name The Residency Foundation',
+  // about and the answers
+  'independent directors hold the majority of seats',
+  'repay the cost of that time',
+  'free of charge',
+  'entrepreneurial programming and resources',
+  'selected on need',
+  'cannot afford the programming, community and resources',
+  'its own board with an independent majority',
+  `stipends of up to ${fig('stipend')}`,
+  `${fig('programming')} toward programming`,
+  'Donations fund the Foundation’s programming',
+  '4 things',
+  'report on each to donors',
+  fig('firstCohortDate'),
+  'takes no equity',
+  fig('applicationsOpen'),
+  'the team behind The Residency',
+  // privacy
+  `age ${fig('minimumAge')} or older`,
+  'write to you when applications open',
+  'stored in a Google Sheet',
+  'does not sell this information',
+  'see, correct or delete your information',
+];
+
+// ---------------------------------------------------------------------------
 // Footer
 // ---------------------------------------------------------------------------
 

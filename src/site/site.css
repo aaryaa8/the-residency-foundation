@@ -162,6 +162,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .leadin { color: var(--fg-soft); }
 .lead { font-size: var(--t-lead); line-height: 1.5; }
 .small { font-size: var(--t-small); line-height: var(--lh-small); }
+strong { font-weight: var(--w-label); }
 /* light text on near-black is drawn a little thinner on Macs, so it does not look heavier than dark text on white */
 [data-tone='dark'], .btn { -webkit-font-smoothing: antialiased; }
 .lead, .small, .text { max-width: var(--measure); }

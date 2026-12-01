@@ -5,7 +5,7 @@ import Section from '../site/Section.astro';
 import Donate from '../site/Donate.astro';
 import Icon from '../base/Icon.astro';
 import { donate, org, home, ui, giveTo } from '../content/site';
-import { tidy } from '../site/text';
+import { tidy, rich } from '../site/text';
 
 const tracks = home.tracks;
 ---
@@ -28,24 +28,24 @@ const tracks = home.tracks;
         <li class:list={['level ruled', i === all.length - 1 && 'ruled--end']} data-rise style={`--d:${i * 40}ms`}>
           <div class="level__t">
             <h3>{level.label}</h3>
-            <p>{tidy(level.text)}</p>
+            <p set:html={rich(level.text)} />
           </div>
           <p class="level__a">{level.amount}</p>
         </li>
       ))}
     </ul>
     <div class="stack gap-40 lead" data-rise>
-      <p>{tidy(donate.partStipend)}</p>
-      <p>{tidy(donate.admin)}</p>
-      <p>{tidy(donate.deductible)}</p>
-      <p>{tidy(donate.match)}</p>
-      <p>{tidy(donate.daf)} {donate.dafTell.before} <a class="link link--set" href={`mailto:${org.emails[1]}`}>{org.emails[1]}</a> {donate.dafTell.between} <a class="link link--set" href={`mailto:${org.emails[0]}`}>{org.emails[0]}</a> {tidy(donate.dafTell.after)}</p>
+      <p set:html={rich(donate.partStipend)} />
+      <p set:html={rich(donate.admin)} />
+      <p set:html={rich(donate.deductible)} />
+      <p set:html={rich(donate.match)} />
+      <p><Fragment set:html={rich(donate.daf)} /> {donate.dafTell.before} <a class="link link--set" href={`mailto:${org.emails[1]}`}>{org.emails[1]}</a> {donate.dafTell.between} <a class="link link--set" href={`mailto:${org.emails[0]}`}>{org.emails[0]}</a> {tidy(donate.dafTell.after)}</p>
       <p>{donate.larger} <a class="link link--set" href={`mailto:${org.majorGiftsEmail}`}>{org.majorGiftsEmail}</a>.</p>
     </div>
   </Section>
 
   <Section title={tracks.title} id="tracks" rule>
-    <p class="lead" data-rise>{tidy(tracks.directed)}</p>
+    <p class="lead" data-rise set:html={rich(tracks.directed)} />
     <ul class="tkgive full flush" role="list">
       {tracks.list.map((t, i, all) => (
         <li class:list={['ruled', i === all.length - 1 && 'ruled--end']} style={`--tk:var(${t.colour})`} data-rise>
@@ -54,7 +54,7 @@ const tracks = home.tracks;
         </li>
       ))}
     </ul>
-    <p class="lead gap-40" data-rise>{tidy(tracks.funds)}</p>
+    <p class="lead gap-40" data-rise set:html={rich(tracks.funds)} />
     {tracks.notRun && <p class="lead" data-rise>{tidy(tracks.notRun)}</p>}
   </Section>
 </Layout>
