@@ -119,6 +119,8 @@ export const placeholders: Record<string, string> = {
   atlas: 'This placeholder image shows a statue of Atlas holding up a model of an atom.',
   odyssey: 'This placeholder image shows a statue of a figure in a crested helmet, seen from behind.',
   vienna: 'This placeholder image shows a bust of a figure wearing headphones.',
+  // NEW (1 December 2026): the statue on the donate page, from the Foundation's gold set.
+  'peer-lantern': 'This placeholder image shows statues of 2 figures, with 1 handing a lit lantern to the other.',
 };
 
 export const nav = {
@@ -618,12 +620,12 @@ export const about = {
   board: {
     label: 'board and officers',
     people: [
-      // Roles given by Aaryaa on 1 December 2026: Nef President, Jessica Hansen Treasurer, Carolena León Secretary.
-      { name: 'Neftalí Vélez', role: 'President, The Residency Foundation' },
-      // "independent director" is carried over from her earlier entry.
-      { name: 'Jessica Hansen', role: 'Treasurer, independent director' },
-      // Whether she is an independent director is not stated, so the role names the office only.
+      // Roles given by Aaryaa on 1 December 2026. Each role is the office alone, with no further detail.
+      { name: 'Neftalí Vélez', role: 'President' },
+      { name: 'Jessica Hansen', role: 'Treasurer' },
       { name: 'Carolena León', role: 'Secretary' },
+      // NEW: added on Aaryaa's word of 1 December 2026 that this is her role.
+      { name: 'Aaryaa Kamdar', role: 'Head of Programs and Strategy' },
     ],
   },
   contact: { label: 'contact', emails: org.emails },
@@ -749,7 +751,7 @@ export const faq = {
 // still meets the facts. The words of each line stay as they are above; this list only marks them.
 // It applies to section paragraphs and to answers. It never applies to headings, statements,
 // the disclosure, the footer or the filing mission.
-// Chosen by Claude on 1 December 2026 at Aaryaa's request. NEW: the choice of phrases needs her sign-off.
+// Chosen by Claude on 1 December 2026 at Aaryaa's request, and approved by her the same day.
 // The build stops if a phrase here no longer appears in the copy.
 export const emphasis: string[] = [
   // home: the problem, the tracks
