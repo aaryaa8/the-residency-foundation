@@ -1,8 +1,10 @@
 # Statue images
 
-All statues on the site are the gold versions from the Foundation's statue set in Drive
-(folder "statue colourways", gold, the `_gold_web.jpg` files), added on 1 December 2026.
-The white ground of each file is set to pure white.
+All statues on the site come from the gold versions in the Foundation's statue set in Drive
+(folder "statue colourways", gold, the `_gold_transparent.png` files), added on 1 December 2026.
+Each statue is retoned so that its middle tone is the site's ochre, #B67F29 (`--gold` in
+`src/base/tokens.css`), and is placed on pure white. The script is `tools/statue-ochre.py`;
+it reads the Drive files from a local folder, which is set at the top of the script.
 
 ## Framed statues at the top of pages: `public/img/statues/<name>-gold.webp`, 1600 pixels square
 
