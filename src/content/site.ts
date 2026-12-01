@@ -618,10 +618,12 @@ export const about = {
   board: {
     label: 'board and officers',
     people: [
+      // Roles given by Aaryaa on 1 December 2026: Nef President, Jessica Hansen Treasurer, Carolena León Secretary.
       { name: 'Neftalí Vélez', role: 'President, The Residency Foundation' },
-      { name: 'Jessica Hansen', role: 'Secretary, independent director' },
-      // Role not shown until Nef confirms it (Aaryaa, 30 November 2026).
-      { name: 'Carolena León', role: '' },
+      // "independent director" is carried over from her earlier entry.
+      { name: 'Jessica Hansen', role: 'Treasurer, independent director' },
+      // Whether she is an independent director is not stated, so the role names the office only.
+      { name: 'Carolena León', role: 'Secretary' },
     ],
   },
   contact: { label: 'contact', emails: org.emails },
