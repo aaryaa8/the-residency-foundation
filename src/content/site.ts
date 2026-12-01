@@ -458,6 +458,16 @@ export const donate = {
   ],
   // NEW, on Aaryaa's direction: a smaller gift is described in words, with no second figure beside the stipend.
   partStipend: 'A gift of any amount can also fund part of a fellow’s stipend.',
+  // NEW (1 December 2026): the row labels beside the 6 notes on giving, which were a run of paragraphs before.
+  // The sentences themselves are unchanged.
+  noteLabels: {
+    any: 'any amount',
+    admin: 'administrative costs',
+    tax: 'tax deduction',
+    match: 'employer matching',
+    daf: 'donor-advised funds',
+    larger: 'larger gifts',
+  },
   admin: lines.adminCosts,
   button: { label: 'donate', href: org.donateUrl },
   // NEW

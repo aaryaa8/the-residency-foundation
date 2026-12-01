@@ -63,6 +63,19 @@ Every word on the site, and every chat reply, follows these:
 - Numbers are never typed into `site.ts`. They come from `figures.json` through `fig()`, `said()` and `shown()`.
 - Lines marked NEW in `site.ts` need Aaryaa's sign-off.
 
+## Before publishing a visual change
+
+A separate agent audits the built pages before the push, and its findings are fixed first (Aaryaa, 1 December 2026). The audit covers every page at laptop, tablet and phone width, and it checks at least these common formatting errors:
+
+- In a row that pairs text with an amount, a figure or a button, the paired item is vertically centred on the text.
+- In a row that pairs a label with a paragraph, the label sits on the first line of the paragraph.
+- Body text in every section of a page starts on the same column.
+- Rows of the same kind have equal gaps, and 2 hairlines never sit close together with nothing between them.
+- A run of 3 or more short paragraphs is set as labelled rows, a table or a list.
+- Names, amounts, "EIN" with its number and "501(c)(3)" stay on 1 line, and no heading ends with 1 word alone.
+- Legal text is fine print and sits away from buttons.
+- Nothing overflows, overlaps or is cut off, and no image is stretched or broken.
+
 ## Approvals
 
 Aaryaa drafts everything. Nick and Nef approve before anything goes public. The site is labelled "draft for internal review" until then. Nothing is assumed without confirming with Aaryaa; label anything unverified.

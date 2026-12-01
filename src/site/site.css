@@ -565,7 +565,8 @@ strong { font-weight: var(--w-label); }
 
 /* gift levels (donate): name and description left, amount right, all inside columns 3 to 5 */
 .levels { margin-top: var(--s40); }
-.level { display: grid; grid-template-columns: var(--g4); align-items: baseline; padding-block: var(--row-l); }
+/* the amount is centred on the height of the text beside it */
+.level { display: grid; grid-template-columns: var(--g4); align-items: center; padding-block: var(--row-l); }
 .level__t { grid-column: 1 / 3; grid-row: 1; padding-inline: var(--pad); max-width: 26rem; }
 .level__t h3 { margin: 0 0 var(--s8); }
 .level__a { grid-column: 3 / 5; grid-row: 1; justify-self: end; padding-inline: var(--pad); font-family: var(--serif); font-weight: 300; font-size: var(--t-amount); line-height: 0.9; letter-spacing: var(--tr-num); color: var(--accent); white-space: nowrap; }

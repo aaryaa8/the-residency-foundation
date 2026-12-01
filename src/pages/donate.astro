@@ -22,7 +22,7 @@ const tracks = home.tracks;
     <p class="statement" data-rise>{tidy(donate.money)}</p>
     <ul class="levels full flush" role="list">
       {donate.levels.map((level, i, all) => (
-        <li class:list={['level ruled', i === all.length - 1 && 'ruled--end']} data-rise style={`--d:${i * 40}ms`}>
+        <li class="level ruled" data-rise style={`--d:${i * 40}ms`}>
           <div class="level__t">
             <h3>{level.label}</h3>
             <p set:html={rich(level.text)} />
@@ -31,14 +31,14 @@ const tracks = home.tracks;
         </li>
       ))}
     </ul>
-    <div class="stack gap-40 lead" data-rise>
-      <p set:html={rich(donate.partStipend)} />
-      <p set:html={rich(donate.admin)} />
-      <p set:html={rich(donate.deductible)} />
-      <p set:html={rich(donate.match)} />
-      <p><Fragment set:html={rich(donate.daf)} /> {donate.dafTell.before} <a class="link link--set" href={`mailto:${org.emails[1]}`}>{org.emails[1]}</a> {donate.dafTell.between} <a class="link link--set" href={`mailto:${org.emails[0]}`}>{org.emails[0]}</a> {tidy(donate.dafTell.after)}</p>
-      <p>{donate.larger} <a class="link link--set" href={`mailto:${org.majorGiftsEmail}`}>{org.majorGiftsEmail}</a>.</p>
-    </div>
+    <dl class="dl dl--4 full flush">
+      <div class="dl__row ruled" data-rise><dt class="key">{donate.noteLabels.any}</dt><dd set:html={rich(donate.partStipend)} /></div>
+      <div class="dl__row ruled" data-rise><dt class="key">{donate.noteLabels.admin}</dt><dd set:html={rich(donate.admin)} /></div>
+      <div class="dl__row ruled" data-rise><dt class="key">{donate.noteLabels.tax}</dt><dd set:html={rich(donate.deductible)} /></div>
+      <div class="dl__row ruled" data-rise><dt class="key">{donate.noteLabels.match}</dt><dd set:html={rich(donate.match)} /></div>
+      <div class="dl__row ruled" data-rise><dt class="key">{donate.noteLabels.daf}</dt><dd><Fragment set:html={rich(donate.daf)} /> {donate.dafTell.before} <a class="link link--set" href={`mailto:${org.emails[1]}`}>{org.emails[1]}</a> {donate.dafTell.between} <a class="link link--set" href={`mailto:${org.emails[0]}`}>{org.emails[0]}</a> {tidy(donate.dafTell.after)}</dd></div>
+      <div class="dl__row ruled ruled--end" data-rise><dt class="key">{donate.noteLabels.larger}</dt><dd>{donate.larger} <a class="link link--set" href={`mailto:${org.majorGiftsEmail}`}>{org.majorGiftsEmail}</a>.</dd></div>
+    </dl>
     {/* The disclosure sits here as fine print, away from the button (Aaryaa, 1 December 2026). It stays on the page: the HCB agreement asks for it on fundraising materials. */}
     <p class="fine gap-40" data-rise>{tidy(donate.disclosure)}</p>
   </Section>

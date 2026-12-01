@@ -13,6 +13,8 @@ export const tidy = (text: string) =>
     .replace(/Hack Club/g, `Hack${NB}Club`)
     .replace(/San Francisco/g, `San${NB}Francisco`)
     .replace(/\b(a|own) 501\(c\)\(3\)/g, `$1${NB}501(c)(3)`)
+    // "EIN" stays with its number
+    .replace(/EIN (?=\d)/g, `EIN${NB}`)
     // "501(c)(3)" stays whole
     .replace(/501\(c\)\(3\)/g, '501(c)\u2060(3)')
     .replace(/ (\S{1,10})$/, `${NB}$1`);
