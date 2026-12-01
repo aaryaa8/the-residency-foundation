@@ -1,8 +1,8 @@
 ---
 // Shared <head>. Every page of every direction includes this first.
 // It loads the fonts and tokens, keeps the draft out of search engines, and sets the favicon.
-import '@fontsource/geist-mono/500.css';
-import '@fontsource/geist-mono/700.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import newsreader from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
 import './tokens.css';
 import { asset } from './url';
 import { org } from '../content/site';
@@ -13,8 +13,8 @@ const fullTitle = title ? `${title} | ${org.name}` : org.name;
 // Addresses in sharing tags must be complete, so they are built from the site's own address.
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const shareImage = new URL(asset('img/og.png'), Astro.site).href;
-// The 2 weights of Saigon are fetched early, so the text settles before it is read.
-const saigon = ['dOORce9xYsgMYUcFdcKgY4lY7g', 'rxGMxYEM0uy1kG731DyjOEefxoo'].map((id) => `https://framerusercontent.com/assets/${id}.woff2`);
+// Both typefaces are fetched early, so the text settles before it is read.
+const saigon = 'https://framerusercontent.com/assets/dOORce9xYsgMYUcFdcKgY4lY7g.woff2';
 ---
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,7 +25,8 @@ const saigon = ['dOORce9xYsgMYUcFdcKgY4lY7g', 'rxGMxYEM0uy1kG731DyjOEefxoo'].map
 <link rel="icon" type="image/png" href={asset('favicon.png')} />
 <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
 <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
-{saigon.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+<link rel="preload" as="font" type="font/woff2" href={newsreader} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={saigon} crossorigin />
 {/* How a shared link looks in messages and on social sites. */}
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={org.name} />

@@ -54,19 +54,20 @@
   --t-display-m: clamp(2.25rem, 1.2rem + 4.2vw, 5rem);        /* sentence-length page titles */
   --t-title: clamp(2.75rem, 1.4rem + 4.4vw, 5.375rem);        /* section side-heads */
   --t-title-s: clamp(1.875rem, 1.2rem + 2vw, 3rem);
-  --t-statement-l: clamp(1.9375rem, 1.1rem + 2.7vw, 3.5rem);
-  --t-statement: clamp(1.5625rem, 1rem + 1.4vw, 2.25rem);
-  --t-row: clamp(1.5rem, 1rem + 0.85vw, 1.75rem);             /* row titles and questions */
+  --t-statement-l: clamp(1.875rem, 1.1rem + 2.4vw, 3rem);
+  --t-statement: clamp(1.5rem, 1.05rem + 1.1vw, 1.875rem);
+  --t-row: clamp(1.25rem, 1.1rem + 0.4vw, 1.375rem);          /* row titles and questions, set semibold */
   --t-amount: clamp(2.75rem, 1.5rem + 3.6vw, 4.75rem);
   --t-lead: var(--body);       /* the same size as body text */
   --t-ui: 1.125rem;
   --t-small: 1rem;
-  --t-cta: 0.75rem;
+  --t-cta: 1.125rem;
   --lh-small: 1.5;
   --tr-display: -0.04em;
-  --tr-serif: -0.025em;
-  --tr-num: -0.05em;
-  --measure: 46ch;             /* about 66 characters a line: Saigon's letters are narrower than its 0 */
+  --tr-serif: -0.01em;         /* statements */
+  --w-label: 600;              /* row titles, questions, buttons and navigation */
+  --tr-num: -0.03em;
+  --measure: 46ch;             /* about 61 characters a line: the letters are narrower than the 0 */
 
   /* grids */
   --g6: repeat(6, minmax(0, 1fr));
@@ -118,7 +119,7 @@ p { text-wrap: pretty; }
 /* a run of words tied together still breaks if it is wider than its column (narrow screens, wide text spacing) */
 p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 
-.skip { position: absolute; left: var(--edge); top: var(--s8); z-index: 60; padding: var(--s16); background: var(--ink); color: var(--ivory); font: 700 var(--t-cta) / 1 var(--mono); letter-spacing: var(--tracking-label); text-transform: uppercase; text-decoration: none; transform: translateY(-200%); }
+.skip { position: absolute; left: var(--edge); top: var(--s8); z-index: 60; padding: var(--s16); background: var(--ink); color: var(--ivory); font: var(--w-label) var(--t-cta) / 1 var(--serif); text-decoration: none; transform: translateY(-200%); }
 .skip:focus { transform: none; }
 
 /* ------------------------------------------------------------------ grid */
@@ -145,7 +146,10 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 
 /* ------------------------------------------------------------------ type */
 
-.title, .sec__title, .statement, .key { font-family: var(--serif); font-weight: 300; }
+/* large headings are Saigon Light; everything that is read is Newsreader */
+.title, .sec__title { font-family: var(--display); font-weight: 300; }
+.statement { font-family: var(--serif); font-weight: 400; }
+.key, .fold__q, .level__t h3, .tk__label { font-family: var(--serif); font-weight: var(--w-label); font-size: var(--t-row); line-height: 1.25; letter-spacing: 0; }
 .title { font-size: var(--t-display-l); line-height: 0.94; letter-spacing: var(--tr-display); text-wrap: balance; overflow-wrap: anywhere; }
 .title--m { font-size: var(--t-display-m); line-height: 0.95; }
 /* letters stay inline so the typeface's kerning is kept; they rise with `top`, not a transform */
@@ -153,12 +157,13 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 
 .sec__title { font-size: var(--t-title); line-height: 0.95; letter-spacing: var(--tr-display); text-wrap: balance; }
 .sec__title--s { font-size: var(--t-title-s); line-height: 1; }
-.statement { font-size: var(--t-statement); line-height: 1.15; letter-spacing: var(--tr-serif); text-wrap: balance; }
-.statement--l { font-size: var(--t-statement-l); line-height: 1.04; letter-spacing: var(--tr-display); }
+.statement { font-size: var(--t-statement); line-height: 1.22; letter-spacing: var(--tr-serif); text-wrap: balance; }
+.statement--l { font-size: var(--t-statement-l); line-height: 1.12; letter-spacing: -0.02em; }
 .leadin { color: var(--fg-soft); }
-.key { font-size: var(--t-row); line-height: 1.15; letter-spacing: var(--tr-serif); }
 .lead { font-size: var(--t-lead); line-height: 1.5; }
-.small { font-size: var(--t-small); line-height: var(--lh-small); color: var(--fg-soft); }
+.small { font-size: var(--t-small); line-height: var(--lh-small); }
+/* light text on near-black is drawn a little thinner on Macs, so it does not look heavier than dark text on white */
+[data-tone='dark'], .btn { -webkit-font-smoothing: antialiased; }
 .lead, .small, .text { max-width: var(--measure); }
 
 .link { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; }
@@ -169,7 +174,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 
 /* ------------------------------------------------------- calls to action */
 
-.cta { display: inline-flex; align-items: center; gap: var(--s12); min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: var(--fg); font: 700 var(--t-cta) / 1 var(--mono); letter-spacing: var(--tracking-label); text-transform: uppercase; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cta { display: inline-flex; align-items: center; gap: var(--s12); min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: var(--fg); font: var(--w-label) var(--t-cta) / 1 var(--serif); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cta svg { flex: none; color: var(--accent); }
 .cta:hover svg, .cta:focus-visible svg { transform: translateX(2px); }
 .cta:active svg { transform: translateX(4px); }
@@ -181,7 +186,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .cta--cell:hover::after, .cta--cell:focus-visible::after { background: var(--accent); }
 
 /* the one filled call to action: DONATE */
-.btn { display: flex; align-items: center; justify-content: space-between; gap: var(--s16); min-height: var(--s72); padding: 0 var(--pad); background: var(--btn-bg); color: var(--btn-fg); font: 700 var(--t-cta) / 1 var(--mono); letter-spacing: var(--tracking-label); text-transform: uppercase; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.btn { display: flex; align-items: center; justify-content: space-between; gap: var(--s16); min-height: var(--s72); padding: 0 var(--pad); background: var(--btn-bg); color: var(--btn-fg); font: var(--w-label) var(--t-cta) / 1 var(--serif); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .btn svg { flex: none; color: var(--btn-icon); }
 .btn:hover, .btn:focus-visible { background: var(--btn-hover); }
 .btn:hover svg, .btn:focus-visible svg { transform: translateX(2px); color: var(--btn-fg); }
@@ -220,7 +225,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .nav.is-dark .nav__logo .on-light { opacity: 0; }
 
 .nav__links { grid-column: 3 / 6; display: grid; grid-template-columns: var(--g3); }
-.nav__links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-left: var(--pad); font: 700 var(--t-cta) / 1 var(--mono); letter-spacing: var(--tracking-label); text-transform: uppercase; text-decoration: none; color: inherit; }
+.nav__links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; margin-left: var(--pad); font: var(--w-label) var(--t-cta) / 1 var(--serif); text-decoration: none; color: inherit; }
 .nav__links a span, .foot a span { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-block: var(--s8); }
 .nav__links a:hover span, .nav__links a:focus-visible span, .nav__links a[aria-current='page'] span, .foot a:hover span, .foot a:focus-visible span { background-size: 100% 1px; }
 .nav__links a:active, .foot a:active { color: var(--accent); }
@@ -408,7 +413,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .tk__builds > li { position: relative; padding-left: var(--s24); }
 .tk__builds > li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: var(--s8); height: var(--s8); background: var(--tk); }
 .tk__look { display: grid; gap: var(--s8); margin-top: var(--s8); }
-.tk__label { font-family: var(--serif); font-weight: 300; font-size: var(--t-row); line-height: 1.15; letter-spacing: var(--tr-serif); margin: 0; }
+.tk__label { margin: 0; }
 .tkcard .fold__a { padding-bottom: 0; }
 .tk__after { display: grid; grid-template-columns: var(--g6); row-gap: var(--s16); margin-top: var(--s56); }
 .tk__after > p { grid-column: 3 / 7; padding-inline: var(--pad); }
@@ -491,7 +496,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .figs { display: flex; flex-wrap: wrap; row-gap: var(--s32); margin-top: var(--s16); }
 /* a third of the row each; a figure too wide for its column (very large text) moves to its own line */
 .fig { flex: 1 0 calc(100% / 3); min-width: min-content; padding-inline: var(--pad); }
-.fig__n { display: block; font-family: var(--serif); font-weight: 300; font-size: var(--t-amount); line-height: 0.92; letter-spacing: var(--tr-num); color: var(--fg); font-variant-numeric: lining-nums; white-space: nowrap; }
+.fig__n { display: block; font-family: var(--serif); font-weight: 300; font-size: var(--t-amount); line-height: 0.92; letter-spacing: var(--tr-num); color: var(--fg); white-space: nowrap; }
 .fig__l { display: block; margin-top: var(--s16); }
 @media (max-width: 809.98px) {
   .fig { flex-basis: 100%; }
@@ -506,7 +511,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 /* questions (and the board row on the about page, which behaves the same way) */
 .fold > summary { display: grid; grid-template-columns: var(--g4); align-items: center; padding-block: var(--row-s); cursor: pointer; list-style: none; }
 .fold > summary::-webkit-details-marker { display: none; }
-.fold__q { grid-column: 1 / 4; padding-inline: var(--pad); font-family: var(--serif); font-weight: 300; font-size: var(--t-row); line-height: 1.15; letter-spacing: var(--tr-serif); text-wrap: balance; }
+.fold__q { grid-column: 1 / 4; padding-inline: var(--pad); text-wrap: balance; }
 .fold__x { grid-column: 4; justify-self: end; align-self: center; position: relative; width: 44px; height: 44px; margin-right: calc(var(--pad) - var(--s16)); color: var(--accent); }
 .fold__x::before, .fold__x::after { content: ''; position: absolute; left: var(--s16); right: var(--s16); top: 50%; height: 0; border-top: 1px solid currentColor; }
 .fold__x::after { transform: rotate(90deg); }
@@ -557,7 +562,7 @@ p, li, dt, dd, h2, h3, label, legend { overflow-wrap: break-word; }
 .levels { margin-top: var(--s40); }
 .level { display: grid; grid-template-columns: var(--g3); align-items: baseline; padding-block: var(--row-l); }
 .level__t { grid-column: 1 / 3; grid-row: 1; padding-inline: var(--pad); max-width: 26rem; }
-.level__t h3 { font-family: var(--serif); font-weight: 300; font-size: var(--t-row); line-height: 1.15; letter-spacing: var(--tr-serif); margin: 0 0 var(--s8); }
+.level__t h3 { margin: 0 0 var(--s8); }
 .level__a { grid-column: 2 / 4; grid-row: 1; justify-self: end; padding-inline: var(--pad); font-family: var(--serif); font-weight: 300; font-size: var(--t-amount); line-height: 0.9; letter-spacing: var(--tr-num); color: var(--accent); white-space: nowrap; }
 @media (max-width: 1199.98px) {
   /* the list is 5 page columns wide here: 3 for the text, 2 for the amount */
@@ -660,7 +665,7 @@ select.input { padding-right: var(--s40); background-image: url("data:image/svg+
 .foot__contact { grid-column: 3 / 5; padding-inline: var(--pad); }
 .foot__links { grid-column: 5 / 7; padding-inline: var(--pad); }
 .foot a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; text-decoration: none; }
-.foot__links a { font: 700 var(--t-cta) / 1 var(--mono); letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.foot__links a { font: var(--w-label) var(--t-cta) / 1 var(--serif); }
 .foot__contact a { font-size: var(--t-ui); }
 .foot__base { padding: var(--s24) var(--pad) var(--s72); max-width: none; }
 @media (max-width: 1199.98px) {
