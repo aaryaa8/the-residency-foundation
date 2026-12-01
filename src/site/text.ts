@@ -13,6 +13,9 @@ export const tidy = (text: string) =>
     .replace(/Hack Club/g, `Hack${NB}Club`)
     .replace(/San Francisco/g, `San${NB}Francisco`)
     .replace(/\b(a|own) 501\(c\)\(3\)/g, `$1${NB}501(c)(3)`)
+    // a number stays with the word it counts, and a month with its year: "2 years", "10 fellows", "April 2027"
+    .replace(/(\d) (?=[a-z])/g, `$1${NB}`)
+    .replace(/(January|February|March|April|May|June|July|August|September|October|November|December) (?=\d{4})/g, `$1${NB}`)
     // "EIN" stays with its number
     .replace(/EIN (?=\d)/g, `EIN${NB}`)
     // "501(c)(3)" stays whole
