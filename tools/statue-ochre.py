@@ -4,8 +4,9 @@ R='/root/.claude/projects/-home-user-the-residency-foundation/6d0b4ac1-6937-5c54
 SRC={'sf2':'mcp-Google_Drive-blob-1796097434038-flppu4.png','arcadia':'mcp-Google_Drive-blob-1796097435083-b9pwjf.png','vienna':'mcp-Google_Drive-blob-1796097435358-imy4pm.png','biopunk':'mcp-Google_Drive-blob-1796097435923-qn7vyo.png','odyssey':'mcp-Google_Drive-blob-1796097436572-dj0y71.png','builder':'mcp-Google_Drive-blob-1796097437017-7akbak.png','peer-lamp':'mcp-Google_Drive-blob-1796097437410-79oof8.png','peer-lantern':'mcp-Google_Drive-blob-1796097437985-lif82k.png'}
 OCHRE=(182,127,41)   # --gold in src/base/tokens.css
 # tone ramp, by lightness: deep brown, dark ochre, the site's ochre, light ochre, pale highlight
-STOPS=[(0.0,(30,18,4)),(0.27,(96,62,14)),(0.524,OCHRE),(0.78,(214,168,86)),(1.0,(236,212,158))]
-MID=0.495            # the statue's middle tone sits a little under the ochre, so the highlights do not lift the whole above it
+# third setting, 1 December 2026: a richer gold. The first ochre pass read too bright and the second too dull.
+STOPS=[(0.0,(40,22,2)),(0.27,(114,70,8)),(0.545,(194,134,30)),(0.78,(232,182,72)),(1.0,(250,228,154))]
+MID=0.53
 def ramp(t):
     xs=[s[0] for s in STOPS]
     return np.stack([np.interp(t,xs,[s[1][c] for s in STOPS]) for c in range(3)],axis=-1)

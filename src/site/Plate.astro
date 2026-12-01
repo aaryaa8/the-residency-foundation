@@ -11,10 +11,12 @@ interface Props { name: string; ratio?: string; stacked?: string; pos?: string; 
 // `stacked` is the frame's shape on tablets and phones, where it is sized to the statue.
 const { name, ratio = '4 / 5', stacked = '1 / 1', pos = '50% 100%', class: cls, door = 'scroll', fill = false } = Astro.props;
 const eager = door === 'load';
+// Raised whenever the statues are retoned, so a browser never shows a saved copy of an earlier tone.
+const tone = 3;
 ---
 <figure class:list={['plate', fill && 'plate--fill', cls]} data-door={door} style={`--ratio:${ratio};--ratio-stacked:${stacked};--pos:${pos}`}>
   <span class="door__view">
-    <img src={asset(`img/statues/${name}-ochre.webp`)} alt={placeholders[name]} width="1600" height="1600" data-placeholder="true"
+    <img src={`${asset(`img/statues/${name}-ochre.webp`)}?v=${tone}`} alt={placeholders[name]} width="1600" height="1600" data-placeholder="true"
       loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} />
   </span>
   <span class="door__jamb door__jamb--l"></span><span class="door__jamb door__jamb--r"></span>

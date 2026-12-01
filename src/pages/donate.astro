@@ -23,7 +23,7 @@ const tracks = home.tracks;
 
   <Section title={donate.levelsLabel} id="ways-to-give" rule flush>
     <p class="statement" data-rise>{tidy(donate.money)}</p>
-    <ul class="levels flush" role="list">
+    <ul class="levels full flush" role="list">
       {donate.levels.map((level, i, all) => (
         <li class:list={['level ruled', i === all.length - 1 && 'ruled--end']} data-rise style={`--d:${i * 40}ms`}>
           <div class="level__t">
