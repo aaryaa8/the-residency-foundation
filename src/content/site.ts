@@ -130,7 +130,8 @@ export const nav = {
     { label: 'FAQ', slug: 'faq' },
   ],
   // DONATE opens the HCB form directly, in a new tab.
-  cta: { label: 'donate', href: org.donateUrl },
+  // The nav link opens the donate page, which carries the button to the HCB form (Aaryaa, 1 December 2026).
+  cta: { label: 'donate', slug: 'donate' },
 };
 
 // ---------------------------------------------------------------------------
@@ -618,7 +619,8 @@ export const about = {
   },
   // Shown low on the about page as a collapsed row. Nowhere else on the site.
   board: {
-    label: 'board and officers',
+    // Label changed by Aaryaa on 1 December 2026, when her own role joined the list.
+    label: 'board and team',
     people: [
       // Roles given by Aaryaa on 1 December 2026. Each role is the office alone, with no further detail.
       { name: 'Neftalí Vélez', role: 'President' },
@@ -806,6 +808,12 @@ export const emphasis: string[] = [
   'takes no equity',
   fig('applicationsOpen'),
   'the team behind The Residency',
+  // added on 1 December 2026 so that every answer carries at least 2 bold phrases. NEW: needs Aaryaa's sign-off.
+  'forming its own 501(c)(3)',
+  'The team that built The Residency',
+  'gifts made now go toward funding it',
+  'agree on the format with each fellow',
+  `${fig('houses')} houses worldwide`,
   // privacy
   `age ${fig('minimumAge')} or older`,
   'write to you when applications open',

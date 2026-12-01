@@ -39,7 +39,7 @@ const auto: Record<string, string> = { name: 'name', email: 'email', country: 'c
     <div class="sec__wide" slot="wide">
       {tracks.list.map((t, i, all) => (
         <article class:list={['tkcard ruled', i === all.length - 1 && 'ruled--end']} id={`track-${t.key}`} style={`--tk:var(${t.colour})`} data-rise>
-          <figure class="tkcard__fig"><img src={asset(`img/tracks/${t.image}.webp`)} alt="" width="1000" height="1000" loading="lazy" decoding="async" /></figure>
+          <figure class="tkcard__fig"><img src={asset(`img/tracks/${t.image}-ochre.webp`)} alt="" width="1000" height="1000" loading="lazy" decoding="async" /></figure>
           <div class="tkcard__body">
             <h3 class="sec__title sec__title--s tk__name">{t.name}</h3>
             <p class="statement">{tidy(t.question)}</p>

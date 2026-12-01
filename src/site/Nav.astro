@@ -1,9 +1,9 @@
 ---
 // The nav is the header row of the grid: logo in columns 1 to 2, one link
-// per column after that, DONATE last. The menu button comes before the links in
+// per column after that, with the link to the donate page last. The menu button comes before the links in
 // the source so that Tab moves from the button into the open menu. It gains a hairline box once the page
 // scrolls and turns ivory while it passes over a near-black area.
-import Donate from './Donate.astro';
+import Icon from '../base/Icon.astro';
 import { asset, link } from '../base/url';
 import { nav, ui } from '../content/site';
 interface Props { current?: string }
@@ -21,6 +21,6 @@ const { current = '' } = Astro.props;
         <li><a href={link(l.slug)} aria-current={current === l.slug ? 'page' : undefined}><span>{l.label}</span></a></li>
       ))}
     </ul>
-    <Donate plain class="nav__cta" label={nav.cta.label} href={nav.cta.href} />
+    <a class="cta nav__cta" href={link(nav.cta.slug)} aria-current={current === nav.cta.slug ? 'page' : undefined}><span>{nav.cta.label}</span><Icon name="play" size={16} /></a>
   </nav>
 </header>
