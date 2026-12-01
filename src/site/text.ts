@@ -13,6 +13,8 @@ export const tidy = (text: string) =>
     .replace(/Hack Club/g, `Hack${NB}Club`)
     .replace(/San Francisco/g, `San${NB}Francisco`)
     .replace(/\b(a|own) 501\(c\)\(3\)/g, `$1${NB}501(c)(3)`)
+    // "501(c)(3)" stays whole
+    .replace(/501\(c\)\(3\)/g, '501(c)\u2060(3)')
     .replace(/ (\S{1,10})$/, `${NB}$1`);
 
 // A body paragraph as HTML, with the phrases listed in `emphasis` (src/content/site.ts) set in bold.

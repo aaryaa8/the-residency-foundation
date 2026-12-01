@@ -1,8 +1,8 @@
 /* The Residency Foundation: site styles.
    White ground, a visible 6-column hairline grid, large lowercase side-heads,
    one near-black band (home, donate) and a near-black footer.
-   All text is Saigon: Light for headings and statements, Regular for body text.
-   Geist Mono is used for calls to action and nav links only.
+   Two typefaces: Saigon Light for page titles and section titles, Newsreader for everything
+   that is read, with SemiBold for row labels, questions, buttons and navigation.
 
    Breakpoints: phone up to 809.98px, tablet up to 1199.98px, desktop above.
    Every size below comes from the scales in :root. */
@@ -67,7 +67,7 @@
   --tr-serif: -0.01em;         /* statements */
   --w-label: 600;              /* row titles, questions, buttons and navigation */
   --tr-num: -0.03em;
-  --measure: 46ch;             /* about 61 characters a line: the letters are narrower than the 0 */
+  --measure: 25.35em;          /* about 57 characters a line; set in em so the width is the same before and after the font loads */
 
   /* grids */
   --g6: repeat(6, minmax(0, 1fr));
@@ -175,7 +175,7 @@ strong { font-weight: var(--w-label); }
 
 /* ------------------------------------------------------- calls to action */
 
-.cta { display: inline-flex; align-items: center; gap: var(--s12); min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: var(--fg); font: var(--w-label) var(--t-cta) / 1 var(--serif); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cta { display: inline-flex; align-items: center; gap: var(--s12); min-height: 44px; min-width: 44px; padding: 0; border: 0; background: none; color: var(--fg); font: var(--w-label) var(--t-cta) / 1.2 var(--serif); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .cta svg { flex: none; color: var(--accent); }
 .cta:hover svg, .cta:focus-visible svg { transform: translateX(2px); }
 .cta:active svg { transform: translateX(4px); }
@@ -187,7 +187,7 @@ strong { font-weight: var(--w-label); }
 .cta--cell:hover::after, .cta--cell:focus-visible::after { background: var(--accent); }
 
 /* the one filled call to action: DONATE */
-.btn { display: flex; align-items: center; justify-content: space-between; gap: var(--s16); min-height: var(--s72); padding: 0 var(--pad); background: var(--btn-bg); color: var(--btn-fg); font: var(--w-label) var(--t-cta) / 1 var(--serif); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.btn { display: flex; align-items: center; justify-content: space-between; gap: var(--s16); min-height: var(--s72); padding: 0 var(--pad); background: var(--btn-bg); color: var(--btn-fg); font: var(--w-label) var(--t-cta) / 1.2 var(--serif); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .btn svg { flex: none; color: var(--btn-icon); }
 .btn:hover, .btn:focus-visible { background: var(--btn-hover); }
 .btn:hover svg, .btn:focus-visible svg { transform: translateX(2px); color: var(--btn-fg); }
@@ -235,8 +235,8 @@ strong { font-weight: var(--w-label); }
 
 @media (max-width: 809.98px) {
   .nav__bar { display: flex; gap: var(--s4); }
-  .nav__logo { height: 48px; width: 133px; aspect-ratio: auto; margin-right: auto; }
-  .nav__logo img { inset: 0; height: 48px; }
+  .nav__logo { height: min(48px, 13vw); width: auto; aspect-ratio: 1866 / 671; margin-right: auto; }
+  .nav__logo img { inset: 0; height: 100%; }
   /* shown as: logo, DONATE, menu button. In the source the button comes before its links. */
   .nav__cta { order: 1; margin: 0 var(--s4) 0 0; }
   .nav__menu { order: 2; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
@@ -390,7 +390,7 @@ strong { font-weight: var(--w-label); }
    the bar above its statue and its give button; everything else stays ink on white.
    Home: 1 ruled row a track. Fellowship: 1 card a track, which opens. Donate: a compact list. */
 .tk__name { color: var(--tk, var(--fg)); }
-.tk__name a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 var(--hairline) no-repeat; }
+.tk__name a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 var(--hairline) no-repeat; }
 .tk__name a:hover, .tk__name a:focus-visible { background-size: 100% var(--hairline); }
 .btn--track { background: var(--tk); color: var(--white); }
 .btn--track svg { color: var(--white); }
@@ -475,7 +475,7 @@ strong { font-weight: var(--w-label); }
   .prog > .plate { width: 100%; max-width: 420px; margin-top: var(--s56); margin-left: auto; }
 }
 
-/* definition rows: term in the light serif, description in body text, hairline between */
+/* definition rows: term in semibold, description in body text, hairline between */
 .dl__row { display: grid; grid-template-columns: var(--g3); align-items: baseline; padding-block: var(--row-m); }
 .dl dt { grid-column: 1; padding-inline: var(--pad); }
 .dl dd { grid-column: 2 / 4; padding-inline: var(--pad); max-width: calc(var(--measure) + var(--pad) * 2); }
@@ -502,7 +502,8 @@ strong { font-weight: var(--w-label); }
   .fig { flex-basis: 100%; }
   /* on a phone the figures sit a clear step below the section title */
   .fig__n { font-size: var(--t-statement-l); }
-  .fig__l { margin-top: var(--s8); }
+  /* the caption is regular here, so it stays lighter than the figure above it */
+  .fig__l { margin-top: var(--s8); font-weight: 400; font-size: var(--body); }
 }
 
 /* report: a lead-in and 4 serif lines */
@@ -517,7 +518,7 @@ strong { font-weight: var(--w-label); }
 .fold__x::after { transform: rotate(90deg); }
 .fold[open] .fold__x::after { transform: rotate(0deg); }
 .fold > summary:hover .fold__q { color: var(--accent-small); }
-.fold > summary:active .fold__q { color: var(--accent); }
+.fold > summary:active .fold__q { color: var(--accent-small); }
 .fold__a { width: 75%; padding: 0 var(--pad) var(--s32); display: grid; gap: var(--s16); }
 .fold__a p { max-width: var(--measure); }
 .qa__more { margin-top: var(--s16); }
@@ -548,7 +549,7 @@ strong { font-weight: var(--w-label); }
 @media (max-width: 809.98px) {
   .board__row { display: block; }
   .board__role { margin-top: var(--s4); }
-  .contact__list a { overflow-wrap: anywhere; }
+  .contact__list a { overflow-wrap: anywhere; font-size: min(var(--t-statement), 6.2vw); }
 }
 
 /* the donate band (home): equal space above and below; the arc is sized from the band */
@@ -784,3 +785,6 @@ select.input { padding-right: var(--s40); background-image: url("data:image/svg+
   .rule, .ruled::before, .ruled--end::after, .plate__f { background: CanvasText; }
   .guides { display: none; }
 }
+
+/* The `font` shorthand resets the numeral setting, so every rule that uses it gets the site's numerals back. */
+.btn, .cta, .skip, .nav__links a, .foot__links a, .field__label, .field legend, .field__opt, .input, .foot__field input { font-variant-numeric: lining-nums proportional-nums; }

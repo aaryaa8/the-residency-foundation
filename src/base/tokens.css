@@ -25,7 +25,14 @@
 }
 @font-face {
   font-family: 'Newsreader Fallback';
+  font-weight: 400;
   src: local('Times New Roman'), local('Liberation Serif'), local('Times');
+  size-adjust: 100%;
+}
+@font-face {
+  font-family: 'Newsreader Fallback';
+  font-weight: 600;
+  src: local('Times New Roman Bold'), local('Liberation Serif Bold'), local('Times Bold');
   size-adjust: 100%;
 }
 
