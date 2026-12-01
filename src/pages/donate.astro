@@ -14,10 +14,7 @@ const tracks = home.tracks;
     <div class="actions">
       <Donate label={donate.button.label} href={donate.button.href} />
     </div>
-    <div class="hero__note small">
-      <p>{tidy(donate.buttonNote)}</p>
-      <p>{tidy(donate.disclosure)}</p>
-    </div>
+    <p class="hero__note small">{tidy(donate.buttonNote)}</p>
     <div class="hero__body text">{donate.body.map((t) => <p>{tidy(t)}</p>)}</div>
   </Hero>
 
@@ -42,6 +39,8 @@ const tracks = home.tracks;
       <p><Fragment set:html={rich(donate.daf)} /> {donate.dafTell.before} <a class="link link--set" href={`mailto:${org.emails[1]}`}>{org.emails[1]}</a> {donate.dafTell.between} <a class="link link--set" href={`mailto:${org.emails[0]}`}>{org.emails[0]}</a> {tidy(donate.dafTell.after)}</p>
       <p>{donate.larger} <a class="link link--set" href={`mailto:${org.majorGiftsEmail}`}>{org.majorGiftsEmail}</a>.</p>
     </div>
+    {/* The disclosure sits here as fine print, away from the button (Aaryaa, 1 December 2026). It stays on the page: the HCB agreement asks for it on fundraising materials. */}
+    <p class="fine gap-40" data-rise>{tidy(donate.disclosure)}</p>
   </Section>
 
   <Section title={tracks.title} id="tracks" rule>

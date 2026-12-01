@@ -23,7 +23,7 @@ const last = (i: number, list: unknown[]) => i === list.length - 1;
       <Donate label={home.hero.primary.label} href={home.hero.primary.href} />
       <a class="cta cta--cell ruled ruled--end" href={link(home.hero.secondary.slug)}><span>{home.hero.secondary.label}</span><Icon name="play" /></a>
     </div>
-    <p class="hero__note small">{tidy(home.hero.disclosure)}</p>
+    <p class="hero__note fine">{tidy(home.hero.disclosure)}</p>
   </Hero>
 
   <!-- the problem, then the tracks that answer it -->
@@ -106,7 +106,7 @@ const last = (i: number, list: unknown[]) => i === list.length - 1;
       <Donate label={home.give.button.label} href={home.give.button.href} />
       <a class="cta cta--cell ruled ruled--end" href={link(home.give.more.slug)}><span>{home.give.more.label}</span><Icon name="play" /></a>
     </div>
-    <p class="small" data-rise>{tidy(home.give.disclosure)}</p>
+    <p class="fine" data-rise>{tidy(home.give.disclosure)}</p>
   </Section>
 
   <Section title={home.faq.title} id="questions" rule>

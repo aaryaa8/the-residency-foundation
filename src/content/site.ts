@@ -808,7 +808,7 @@ export const emphasis: string[] = [
   'takes no equity',
   fig('applicationsOpen'),
   'the team behind The Residency',
-  // added on 1 December 2026 so that every answer carries at least 2 bold phrases. NEW: needs Aaryaa's sign-off.
+  // added on 1 December 2026 so that every answer carries at least 2 bold phrases; approved by Aaryaa the same day.
   'forming its own 501(c)(3)',
   'The team that built The Residency',
   'gifts made now go toward funding it',
